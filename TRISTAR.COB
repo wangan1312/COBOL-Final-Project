@@ -1,6 +1,6 @@
        ID DIVISION.
        PROGRAM-ID. TRISTAR.
-       AUTHOR. VIRAY.
+       AUTHOR. VILLANUEVA GRAFILO VIRAY.
        INSTALLATION. SCHOOL.
        DATE-WRITTEN. 12-06-2026.
        DATE-COMPILED. TODAY.
@@ -30,7 +30,7 @@
            RECORD CONTAINS 40 CHARACTERS
            DATA RECORD IS SUBJECT-REC.
        01  SUBJECT-REC.
-           05 SJ-CODE PIC X(10).
+           05 SUBJ-CODE PIC X(10).
            05 SJ-DESC PIC X(30).
        FD  FACULTY-IN
            LABEL RECORD IS STANDARD
@@ -253,7 +253,7 @@
            WRITE EOUT-LINE.
 
        DESC-RTN.
-           IF SJ-CODE = SS-SUBJ
+           IF SUBJ-CODE = SS-SUBJ
                MOVE SJ-DESC TO DS-DESC.
            READ SUBJECT-IN AT END MOVE 'YES' TO SUBJ-EOF.
 
