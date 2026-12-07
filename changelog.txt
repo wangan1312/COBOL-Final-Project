@@ -1,0 +1,5 @@
+12/7/2026 - version 1.3
+- added OBLITERATE (CLEAR SCREEN)
+- removed functions SORT, ON ASCENDING KEY, USING, GIVING
+- implemented BREAK-RTN based on instructions. Taken from Sample merges; GRADSORT.TXT and STUDSORT.TXT obsolete
+- indented the routines for easy reading of subroutines

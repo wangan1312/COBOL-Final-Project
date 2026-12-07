@@ -17,10 +17,6 @@
            SELECT FACULTY-IN ASSIGN TO "FACULTY.TXT".
            SELECT STUDENT-IN ASSIGN TO "STUDENT.TXT".
            SELECT GRADE-IN ASSIGN TO "GRADE.TXT".
-           SELECT STUDENT-WORK ASSIGN TO "STUDWORK.TMP".
-           SELECT GRADE-WORK ASSIGN TO "GRADWORK.TMP".
-           SELECT STUDENT-SRT ASSIGN TO "STUDSORT.TXT".
-           SELECT GRADE-SRT ASSIGN TO "GRADSORT.TXT".
            SELECT ENROLL-OUT ASSIGN TO "ENROLL.TXT".
            SELECT GRADES-OUT ASSIGN TO "GRADES.TXT".
        DATA DIVISION.
@@ -59,40 +55,6 @@
            05 GI-NUM PIC X(12).
            05 GI-MID PIC 9V99.
            05 GI-FIN PIC 9V99.
-       SD  STUDENT-WORK
-           DATA RECORD IS STUDENT-WORK-REC.
-       01  STUDENT-WORK-REC.
-           05 SW-SUBJ PIC X(10).
-           05 SW-FAC PIC X(12).
-           05 SW-NUM PIC X(12).
-           05 SW-NAME PIC X(25).
-       SD  GRADE-WORK
-           DATA RECORD IS GRADE-WORK-REC.
-       01  GRADE-WORK-REC.
-           05 GW-SUBJ PIC X(10).
-           05 GW-FAC PIC X(12).
-           05 GW-NUM PIC X(12).
-           05 GW-MID PIC 9V99.
-           05 GW-FIN PIC 9V99.
-       FD  STUDENT-SRT
-           LABEL RECORD IS STANDARD
-           RECORD CONTAINS 59 CHARACTERS
-           DATA RECORD IS STUDENT-SRT-REC.
-       01  STUDENT-SRT-REC.
-           05 SS-SUBJ PIC X(10).
-           05 SS-FAC PIC X(12).
-           05 SS-NUM PIC X(12).
-           05 SS-NAME PIC X(25).
-       FD  GRADE-SRT
-           LABEL RECORD IS STANDARD
-           RECORD CONTAINS 40 CHARACTERS
-           DATA RECORD IS GRADE-SRT-REC.
-       01  GRADE-SRT-REC.
-           05 GS-SUBJ PIC X(10).
-           05 GS-FAC PIC X(12).
-           05 GS-NUM PIC X(12).
-           05 GS-MID PIC 9V99.
-           05 GS-FIN PIC 9V99.
        FD  ENROLL-OUT
            LABEL RECORD IS STANDARD
            RECORD CONTAINS 80 CHARACTERS
@@ -108,6 +70,7 @@
        01  SUBJ-EOF PIC X(3) VALUE 'NO'.
        01  FAC-EOF PIC X(3) VALUE 'NO'.
        01  STUD-EOF PIC X(3) VALUE 'NO'.
+       01  GRADE-EOF PIC X(3) VALUE 'NO'.
        01  PREV-SUBJ PIC X(10).
        01  PREV-FAC PIC X(12).
        01  SUBJ-CNT PIC 9(3) VALUE ZERO.
@@ -195,85 +158,85 @@
               VALUE 'TOTAL NUMBER OF STUDENTS WHO FAILED: '.
            05 FL-COUNT PIC Z9.
            05 FILLER PIC X(41).
+       SCREEN SECTION.
+       01  OBLITERATE.
+           05 BLANK SCREEN.
        PROCEDURE DIVISION.
        MAIN-RTN.
-           SORT STUDENT-WORK
-               ON ASCENDING KEY SW-SUBJ SW-NUM
-               USING STUDENT-IN
-               GIVING STUDENT-SRT.
-           SORT GRADE-WORK
-               ON ASCENDING KEY GW-SUBJ GW-FAC GW-NUM
-               USING GRADE-IN
-               GIVING GRADE-SRT.
            PERFORM ENROLL-RTN.
            PERFORM GRADES-RTN.
            PERFORM FINISH-RTN.
 
+      *     first routine (1)
        ENROLL-RTN.
-           OPEN INPUT STUDENT-SRT
-                OUTPUT ENROLL-OUT.
-           MOVE TITLE-1 TO EOUT-LINE.
-           WRITE EOUT-LINE.
-           MOVE TITLE-2 TO EOUT-LINE.
-           WRITE EOUT-LINE.
-           PERFORM EBLANK-RTN 2 TIMES.
-           MOVE TITLE-3E TO EOUT-LINE.
-           WRITE EOUT-LINE.
-           PERFORM EBLANK-RTN 2 TIMES.
-           MOVE 'NO' TO EOF-SW.
-           MOVE ZERO TO TOT-CNT.
-           READ STUDENT-SRT AT END MOVE 'YES' TO EOF-SW.
-           PERFORM SUBJECT-RTN UNTIL EOF-SW = 'YES'.
-           MOVE TOT-CNT TO GT-COUNT.
-           MOVE GRAND-LINE TO EOUT-LINE.
-           WRITE EOUT-LINE.
-           CLOSE STUDENT-SRT, ENROLL-OUT.
-
+               OPEN INPUT SUBJECT-IN
+                    OUTPUT ENROLL-OUT.
+               MOVE TITLE-1 TO EOUT-LINE.
+               WRITE EOUT-LINE.
+               MOVE TITLE-2 TO EOUT-LINE.
+               WRITE EOUT-LINE.
+               PERFORM EBLANK-RTN 2 TIMES.
+               MOVE TITLE-3E TO EOUT-LINE.
+               WRITE EOUT-LINE.
+               PERFORM EBLANK-RTN 2 TIMES.
+               MOVE 'NO' TO EOF-SW.
+               MOVE ZERO TO TOT-CNT.
+               MOVE 'NO' TO SUBJ-EOF.
+               READ SUBJECT-IN AT END MOVE 'YES' TO SUBJ-EOF.
+               PERFORM SUBJECT-RTN UNTIL SUBJ-EOF = 'YES'.
+               MOVE TOT-CNT TO GT-COUNT.
+               MOVE GRAND-LINE TO EOUT-LINE.
+               WRITE EOUT-LINE.
+               CLOSE SUBJECT-IN, ENROLL-OUT.
+      
+      *    main->enroll->subject (1.1)
        SUBJECT-RTN.
-           MOVE SS-SUBJ TO PREV-SUBJ.
-           MOVE ZERO TO SUBJ-CNT.
-           PERFORM EHEADING-RTN.
-           PERFORM STUDENT-RTN UNTIL EOF-SW = 'YES'
-               OR SS-SUBJ NOT = PREV-SUBJ.
-           PERFORM ETOTAL-RTN.
-
+                   MOVE SUBJ-CODE TO PREV-SUBJ.
+                   MOVE ZERO TO SUBJ-CNT.
+                   PERFORM EHEADING-RTN.
+                   PERFORM STUDENT-BREAK-RTN.
+                   READ SUBJECT-IN AT END MOVE 'YES' TO SUBJ-EOF.
+      
+      *    m->enroll->subject->enroll heading (1.1.1)
+      *    move subject code, description, and line to output line and 
+      *    write it to the output file
        EHEADING-RTN.
-           MOVE SS-SUBJ TO SL-CODE.
-           MOVE SPACES TO DS-DESC.
-           MOVE 'NO' TO SUBJ-EOF.
-           OPEN INPUT SUBJECT-IN.
-           READ SUBJECT-IN AT END MOVE 'YES' TO SUBJ-EOF.
-           PERFORM DESC-RTN UNTIL SUBJ-EOF = 'YES'.
-           CLOSE SUBJECT-IN.
-           MOVE SUBJ-LINE TO EOUT-LINE.
-           WRITE EOUT-LINE.
-           MOVE DESC-LINE TO EOUT-LINE.
-           WRITE EOUT-LINE.
-           MOVE EHEADER-LINE TO EOUT-LINE.
-           WRITE EOUT-LINE.
+                       MOVE SUBJ-CODE TO SL-CODE.
+                       MOVE SJ-DESC TO DS-DESC.
+                       MOVE SUBJ-LINE TO EOUT-LINE.
+                       WRITE EOUT-LINE.
+                       MOVE DESC-LINE TO EOUT-LINE.
+                       WRITE EOUT-LINE.
+                       MOVE EHEADER-LINE TO EOUT-LINE.
+                       WRITE EOUT-LINE.
 
-       DESC-RTN.
-           IF SUBJ-CODE = SS-SUBJ
-               MOVE SJ-DESC TO DS-DESC.
-           READ SUBJECT-IN AT END MOVE 'YES' TO SUBJ-EOF.
+      *    SUBJECT-RTN subroutine 2 (1.1.2)
+       STUDENT-BREAK-RTN.
+                       MOVE 'NO' TO EOF-SW.
+                       OPEN INPUT STUDENT-IN.
+                       READ STUDENT-IN AT END MOVE 'YES' TO EOF-SW.
+                       PERFORM STUDENT-RTN UNTIL EOF-SW = 'YES'.
+                       CLOSE STUDENT-IN.
+                       MOVE SUBJ-CNT TO ET-COUNT.
+                       MOVE ETOTAL-LINE TO EOUT-LINE.
+                       WRITE EOUT-LINE.
+                       PERFORM EBLANK-RTN.
 
+      *    STUDENT-BREAK-RTN subroutine (1.1.2.1)                 
        STUDENT-RTN.
-           MOVE SS-NUM TO EL-NUM.
-           MOVE SS-NAME TO EL-NAME.
-           MOVE EDETAIL-LINE TO EOUT-LINE.
-           WRITE EOUT-LINE.
-           ADD 1 TO SUBJ-CNT.
-           ADD 1 TO TOT-CNT.
-           READ STUDENT-SRT AT END MOVE 'YES' TO EOF-SW.
+                           IF SI-SUBJ = SUBJ-CODE
+                               MOVE SI-NUM TO EL-NUM
+                               MOVE SI-NAME TO EL-NAME
+                               MOVE EDETAIL-LINE TO EOUT-LINE
+                               WRITE EOUT-LINE
+                               ADD 1 TO SUBJ-CNT
+                               ADD 1 TO TOT-CNT.
+                           READ STUDENT-IN AT END MOVE 'YES' TO EOF-SW.
 
-       ETOTAL-RTN.
-           MOVE SUBJ-CNT TO ET-COUNT.
-           MOVE ETOTAL-LINE TO EOUT-LINE.
-           WRITE EOUT-LINE.
-           PERFORM EBLANK-RTN.
-
+      *    second routine na to!!! (2)
        GRADES-RTN.
-           OPEN INPUT GRADE-SRT
+           OPEN INPUT FACULTY-IN
+                INPUT GRADE-IN
                 OUTPUT GRADES-OUT.
            MOVE TITLE-1 TO GOUT-LINE.
            WRITE GOUT-LINE.
@@ -283,31 +246,26 @@
            MOVE TITLE-3G TO GOUT-LINE.
            WRITE GOUT-LINE.
            PERFORM GBLANK-RTN 2 TIMES.
-           MOVE 'NO' TO EOF-SW.
-           READ GRADE-SRT AT END MOVE 'YES' TO EOF-SW.
-           PERFORM FACULTY-RTN UNTIL EOF-SW = 'YES'.
-           CLOSE GRADE-SRT, GRADES-OUT.
-
-       FACULTY-RTN.
-           MOVE GS-SUBJ TO PREV-SUBJ.
-           MOVE GS-FAC TO PREV-FAC.
-           MOVE ZERO TO PASS-CNT.
-           MOVE ZERO TO FAIL-CNT.
-           PERFORM GHEADING-RTN.
-           PERFORM GRADE-RTN UNTIL EOF-SW = 'YES'
-               OR GS-SUBJ NOT = PREV-SUBJ
-               OR GS-FAC NOT = PREV-FAC.
-           PERFORM GTOTAL-RTN.
-
-       GHEADING-RTN.
-           MOVE GS-SUBJ TO SL-CODE.
-           MOVE GS-FAC TO FL-ID.
-           MOVE SPACES TO FL-NAME.
            MOVE 'NO' TO FAC-EOF.
-           OPEN INPUT FACULTY-IN.
            READ FACULTY-IN AT END MOVE 'YES' TO FAC-EOF.
-           PERFORM FNAME-RTN UNTIL FAC-EOF = 'YES'.
-           CLOSE FACULTY-IN.
+           PERFORM FACULTY-RTN UNTIL FAC-EOF = 'YES'.
+           CLOSE FACULTY-IN, GRADE-IN, GRADES-OUT.
+
+      *    GRADES-RTN subroutine (2.1)
+       FACULTY-RTN.
+               MOVE FI-SUBJ TO PREV-SUBJ.
+               MOVE FI-ID TO PREV-FAC.
+               MOVE ZERO TO PASS-CNT.
+               MOVE ZERO TO FAIL-CNT.
+               PERFORM GHEADING-RTN.
+               PERFORM GRADE-BREAK-RTN.
+               READ FACULTY-IN AT END MOVE 'YES' TO FAC-EOF.
+       
+      *    FACULTY-RTN subroutine (2.1.1)
+       GHEADING-RTN.
+           MOVE FI-SUBJ TO SL-CODE.
+           MOVE FI-ID TO FL-ID.
+           MOVE FI-NAME TO FL-NAME.
            MOVE SUBJ-LINE TO GOUT-LINE.
            WRITE GOUT-LINE.
            MOVE FACID-LINE TO GOUT-LINE.
@@ -317,38 +275,45 @@
            MOVE GHEADER-LINE TO GOUT-LINE.
            WRITE GOUT-LINE.
 
-       FNAME-RTN.
-           IF FI-SUBJ = GS-SUBJ AND FI-ID = GS-FAC
-               MOVE FI-NAME TO FL-NAME.
-           READ FACULTY-IN AT END MOVE 'YES' TO FAC-EOF.
-
        GRADE-RTN.
-           MOVE GS-NUM TO GL-NUM.
-           MOVE SPACES TO GL-NAME.
-           MOVE 'NO' TO STUD-EOF.
-           OPEN INPUT STUDENT-IN.
-           READ STUDENT-IN AT END MOVE 'YES' TO STUD-EOF.
-           PERFORM SNAME-RTN UNTIL STUD-EOF = 'YES'.
-           CLOSE STUDENT-IN.
-           COMPUTE AVE-GRADE ROUNDED = (GS-MID + GS-FIN) / 2.
-           MOVE AVE-GRADE TO GL-AVE.
+           IF GI-SUBJ = FI-SUBJ AND GI-FAC = FI-ID
+               MOVE GI-NUM TO GL-NUM
+               MOVE SPACES TO GL-NAME
+               MOVE 'NO' TO STUD-EOF
+               OPEN INPUT STUDENT-IN
+               READ STUDENT-IN AT END MOVE 'YES' TO STUD-EOF
+               PERFORM SNAME-RTN UNTIL STUD-EOF = 'YES'
+               CLOSE STUDENT-IN
+               COMPUTE AVE-GRADE ROUNDED =
+                   (GI-MID + GI-FIN) / 2
+               MOVE AVE-GRADE TO GL-AVE
+               PERFORM REMARK-RTN
+               MOVE GDETAIL-LINE TO GOUT-LINE
+               WRITE GOUT-LINE.
+           READ GRADE-IN AT END MOVE 'YES' TO GRADE-EOF.
+
+       REMARK-RTN.
            IF AVE-GRADE NOT > 3.12
                MOVE 'PASSED' TO GL-REM
                ADD 1 TO PASS-CNT
            ELSE
                MOVE 'FAILED' TO GL-REM
                ADD 1 TO FAIL-CNT.
-           MOVE GDETAIL-LINE TO GOUT-LINE.
-           WRITE GOUT-LINE.
-           READ GRADE-SRT AT END MOVE 'YES' TO EOF-SW.
 
        SNAME-RTN.
-           IF SI-SUBJ = GS-SUBJ AND SI-FAC = GS-FAC
-               AND SI-NUM = GS-NUM
+           IF SI-SUBJ = GI-SUBJ AND SI-FAC = GI-FAC
+               AND SI-NUM = GI-NUM
                MOVE SI-NAME TO GL-NAME.
            READ STUDENT-IN AT END MOVE 'YES' TO STUD-EOF.
 
-       GTOTAL-RTN.
+       GRADE-BREAK-RTN.
+           CLOSE GRADE-IN.
+           OPEN INPUT GRADE-IN.
+           MOVE 'NO' TO GRADE-EOF.
+           READ GRADE-IN AT END MOVE 'YES' TO GRADE-EOF.
+           PERFORM GRADE-RTN UNTIL GRADE-EOF = 'YES'.
+           CLOSE GRADE-IN.
+           OPEN INPUT GRADE-IN.
            MOVE PASS-CNT TO PL-COUNT.
            MOVE PASS-LINE TO GOUT-LINE.
            WRITE GOUT-LINE.
@@ -366,5 +331,6 @@
            WRITE GOUT-LINE.
 
        FINISH-RTN.
+           DISPLAY OBLITERATE.
            DISPLAY 'REPORTS DONE.'.
            STOP RUN.
