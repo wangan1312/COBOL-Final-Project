@@ -1,9 +1,9 @@
-     1	      ID DIVISION.								07DEC26 25:02:50  PAGE	  1
+     1	      ID DIVISION.								08DEC26 01:32:42  PAGE	  1
      2	      PROGRAM-ID. TRISTAR.
      3	      AUTHOR. VILLANUEVA GRAFILO VIRAY.
      4	      INSTALLATION. SCHOOL.
      5	      DATE-WRITTEN. 12-06-2026.
-     6	      DATE-COMPILED. 07DEC26.
+     6	      DATE-COMPILED. 08DEC26.
      7	      SECURITY. FOR SIR ELY ONLY.
      8	      REMARKS. THIS PROGRAM LISTS STUDENT ENROLMENT AND GRADES.
      9	      ENVIRONMENT DIVISION.
@@ -57,7 +57,7 @@
     57		  05 GI-FIN PIC 9V99.
     58	      FD  ENROLL-OUT
     59		  LABEL RECORD IS STANDARD
-    60		  RECORD CONTAINS 80 CHARACTERS    61		  DATA RECORD IS EOUT-LINE.						07DEC26 25:02:50  PAGE	  2
+    60		  RECORD CONTAINS 80 CHARACTERS    61		  DATA RECORD IS EOUT-LINE.						08DEC26 01:32:42  PAGE	  2
     62	      01  EOUT-LINE PIC X(80).
     63	      FD  GRADES-OUT
     64		  LABEL RECORD IS STANDARD
@@ -116,7 +116,7 @@
    117		  05 FILLER PIC X(35)
    118               VALUE 'TOTAL NUMBER OF STUDENTS ENROLLED: '.
    119		  05 ET-COUNT PIC Z99.
-   120		  05 FILLER PIC X(42).   121	      01  GRAND-LINE.								07DEC26 25:02:50  PAGE	  3
+   120		  05 FILLER PIC X(42).   121	      01  GRAND-LINE.								08DEC26 01:32:42  PAGE	  3
    122		  05 FILLER PIC X(41)
    123               VALUE 'GRAND TOTAL NUMBER OF STUDENTS ENROLLED: '.
    124		  05 GT-COUNT PIC Z,Z99.
@@ -175,7 +175,7 @@
    177		      WRITE EOUT-LINE.
    178		      PERFORM EBLANK-RTN 2 TIMES.
    179		      MOVE TITLE-3E TO EOUT-LINE.
-   180		      WRITE EOUT-LINE.   181		      PERFORM EBLANK-RTN 2 TIMES.					07DEC26 25:02:50  PAGE	  4
+   180		      WRITE EOUT-LINE.   181		      PERFORM EBLANK-RTN 2 TIMES.					08DEC26 01:32:42  PAGE	  4
    182                MOVE 'NO' TO EOF-SW.
    183		      MOVE ZERO TO TOT-CNT.
    184                MOVE 'NO' TO SUBJ-EOF.
@@ -234,7 +234,7 @@
    237	      GRADES-RTN.
    238		  OPEN INPUT FACULTY-IN
    239		       INPUT GRADE-IN
-   240		       OUTPUT GRADES-OUT.   241		  MOVE TITLE-1 TO GOUT-LINE.						07DEC26 25:02:50  PAGE	  5
+   240		       OUTPUT GRADES-OUT.   241		  MOVE TITLE-1 TO GOUT-LINE.						08DEC26 01:32:42  PAGE	  5
    242		  WRITE GOUT-LINE.
    243		  MOVE TITLE-2 TO GOUT-LINE.
    244		  WRITE GOUT-LINE.
@@ -278,64 +278,65 @@
    282                MOVE 'NO' TO STUD-EOF
    283		      OPEN INPUT STUDENT-IN
    284                READ STUDENT-IN AT END MOVE 'YES' TO STUD-EOF
-   285                PERFORM SNAME-RTN UNTIL STUD-EOF = 'YES'
-   286		      CLOSE STUDENT-IN
-   287		      COMPUTE AVE-GRADE ROUNDED =
-   288			  (GI-MID + GI-FIN) / 2
-   289		      MOVE AVE-GRADE TO GL-AVE
-   290		      PERFORM REMARK-RTN
-   291		      MOVE GDETAIL-LINE TO GOUT-LINE
-   292		      WRITE GOUT-LINE.
-   293            READ GRADE-IN AT END MOVE 'YES' TO GRADE-EOF.
-   294
-   295	      REMARK-RTN.
-   296		  IF AVE-GRADE NOT > 3.12
-   297                MOVE 'PASSED' TO GL-REM
-   298		      ADD 1 TO PASS-CNT
-   299		  ELSE
-   300                MOVE 'FAILED' TO GL-REM   301		      ADD 1 TO FAIL-CNT.						07DEC26 25:02:50  PAGE	  6
-   302
-   303	      SNAME-RTN.
-   304		  IF SI-SUBJ = GI-SUBJ AND SI-FAC = GI-FAC
-   305		      AND SI-NUM = GI-NUM
-   306		      MOVE SI-NAME TO GL-NAME.
-   307            READ STUDENT-IN AT END MOVE 'YES' TO STUD-EOF.
-   308
-   309	      GRADE-BREAK-RTN.
-   310		  CLOSE GRADE-IN.
-   311		  OPEN INPUT GRADE-IN.
-   312            MOVE 'NO' TO GRADE-EOF.
-   313            READ GRADE-IN AT END MOVE 'YES' TO GRADE-EOF.
-   314            PERFORM GRADE-RTN UNTIL GRADE-EOF = 'YES'.
-   315		  CLOSE GRADE-IN.
-   316		  OPEN INPUT GRADE-IN.
-   317		  MOVE PASS-CNT TO PL-COUNT.
-   318		  MOVE PASS-LINE TO GOUT-LINE.
-   319		  WRITE GOUT-LINE.
-   320		  MOVE FAIL-CNT TO FL-COUNT.
-   321		  MOVE FAIL-LINE TO GOUT-LINE.
-   322		  WRITE GOUT-LINE.
-   323		  PERFORM GBLANK-RTN.
-   324
-   325	      EBLANK-RTN.
-   326		  MOVE SPACES TO EOUT-LINE.
-   327		  WRITE EOUT-LINE.
-   328
-   329	      GBLANK-RTN.
-   330		  MOVE SPACES TO GOUT-LINE.
-   331		  WRITE GOUT-LINE.
-   332
-   333	      FINISH-RTN.
-   334		  DISPLAY OBLITERATE.
-   335            DISPLAY 'REPORTS DONE.'.
-   336		  STOP RUN.Realia COBOL Version 4.000   SN: 01-07732  C:TRISTAR.COB				07DEC26 25:02:50  PAGE	  7
+   285		      END-READ
+   286                PERFORM SNAME-RTN UNTIL STUD-EOF = 'YES'
+   287		      CLOSE STUDENT-IN
+   288		      COMPUTE AVE-GRADE ROUNDED =
+   289			  (GI-MID + GI-FIN) / 2
+   290		      MOVE AVE-GRADE TO GL-AVE
+   291		      PERFORM REMARK-RTN
+   292		      MOVE GDETAIL-LINE TO GOUT-LINE
+   293		      WRITE GOUT-LINE.
+   294            READ GRADE-IN AT END MOVE 'YES' TO GRADE-EOF.
+   295
+   296	      REMARK-RTN.
+   297		  IF AVE-GRADE NOT > 3.12
+   298                MOVE 'PASSED' TO GL-REM
+   299		      ADD 1 TO PASS-CNT
+   300		  ELSE   301                MOVE 'FAILED' TO GL-REM                                           08DEC26 01:32:42  PAGE    6
+   302		      ADD 1 TO FAIL-CNT.
+   303
+   304	      SNAME-RTN.
+   305		  IF SI-SUBJ = GI-SUBJ AND SI-FAC = GI-FAC
+   306		      AND SI-NUM = GI-NUM
+   307		      MOVE SI-NAME TO GL-NAME.
+   308            READ STUDENT-IN AT END MOVE 'YES' TO STUD-EOF.
+   309
+   310	      GRADE-BREAK-RTN.
+   311		  CLOSE GRADE-IN.
+   312		  OPEN INPUT GRADE-IN.
+   313            MOVE 'NO' TO GRADE-EOF.
+   314            READ GRADE-IN AT END MOVE 'YES' TO GRADE-EOF.
+   315            PERFORM GRADE-RTN UNTIL GRADE-EOF = 'YES'.
+   316		  CLOSE GRADE-IN.
+   317		  OPEN INPUT GRADE-IN.
+   318		  MOVE PASS-CNT TO PL-COUNT.
+   319		  MOVE PASS-LINE TO GOUT-LINE.
+   320		  WRITE GOUT-LINE.
+   321		  MOVE FAIL-CNT TO FL-COUNT.
+   322		  MOVE FAIL-LINE TO GOUT-LINE.
+   323		  WRITE GOUT-LINE.
+   324		  PERFORM GBLANK-RTN.
+   325
+   326	      EBLANK-RTN.
+   327		  MOVE SPACES TO EOUT-LINE.
+   328		  WRITE EOUT-LINE.
+   329
+   330	      GBLANK-RTN.
+   331		  MOVE SPACES TO GOUT-LINE.
+   332		  WRITE GOUT-LINE.
+   333
+   334	      FINISH-RTN.
+   335		  DISPLAY OBLITERATE.
+   336            DISPLAY 'REPORTS DONE.'.
+   337		  STOP RUN.Realia COBOL Version 4.000   SN: 01-07732  C:TRISTAR.COB				08DEC26 01:32:42  PAGE	  7
 
 
 
 				    Segment Table
 			Segment    Number     Length	    Name
 
-			  C00	     05        0993	 TRISTAR$C00
+			  C00	     05        098D	 TRISTAR$C00
 			  D00	     06        0A91	 TRISTAR$D00
 
 
@@ -375,11 +376,11 @@
 
 				    ERROR LEVEL LIMIT: W
 
-			Source lines compiled:	     336
-			Compilation time (mm:ss.hh):  0:01.71
-			Compilation speed (lines/minute): 11789
+			Source lines compiled:	     337
+			Compilation time (mm:ss.hh):  0:02.75
+			Compilation speed (lines/minute):  7352
 
-			Compilation date (yy/mm/dd): 26/12/07
-			     Time of day (hh:mm:ss): 25:02:51
+			Compilation date (yy/mm/dd): 26/12/08
+			     Time of day (hh:mm:ss): 01:32:43
 
-			Source length in LST file:000012945
+			Source length in LST file:000013007

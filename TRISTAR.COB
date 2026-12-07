@@ -282,6 +282,7 @@
                MOVE 'NO' TO STUD-EOF
                OPEN INPUT STUDENT-IN
                READ STUDENT-IN AT END MOVE 'YES' TO STUD-EOF
+               END-READ
                PERFORM SNAME-RTN UNTIL STUD-EOF = 'YES'
                CLOSE STUDENT-IN
                COMPUTE AVE-GRADE ROUNDED =
