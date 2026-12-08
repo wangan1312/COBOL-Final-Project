@@ -1,3 +1,6 @@
+12/8/2026 - Version 2.2
+- Fixed line 2 compiler issue: PROGRAM ID set to SEGS.
+
 12/8/2026 - Version 2.1a
 - UNTRACKED EDIT FILE FROM COMPILER
 

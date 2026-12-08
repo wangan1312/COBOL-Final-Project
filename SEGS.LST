@@ -1,4 +1,4 @@
-     1	      ID DIVISION.								08DEC26 13:12:43  PAGE	  1
+     1	      ID DIVISION.								08DEC26 13:45:19  PAGE	  1
      2	      PROGRAM-ID. SEGS.
      3	      AUTHOR. VILLANUEVA GRAFILO VIRAY.
      4	      INSTALLATION. SCHOOL.
@@ -57,7 +57,7 @@
     57		  05 GRDREC-FINGRD PIC 9V99.
     58	      FD  ENROLL-OUT
     59		  LABEL RECORD IS STANDARD
-    60		  RECORD CONTAINS 80 CHARACTERS    61		  DATA RECORD IS ENROLL-OUT-LINE.					08DEC26 13:12:43  PAGE	  2
+    60		  RECORD CONTAINS 80 CHARACTERS    61		  DATA RECORD IS ENROLL-OUT-LINE.					08DEC26 13:45:19  PAGE	  2
     62	      01  ENROLL-OUT-LINE PIC X(80).
     63	      FD  GRADES-OUT
     64		  LABEL RECORD IS STANDARD
@@ -116,7 +116,7 @@
    117		  05 FILLER PIC X(35)
    118               VALUE 'TOTAL NUMBER OF STUDENTS ENROLLED: '.
    119		  05 ENROLL-TOTCNT-LINE PIC Z99.
-   120		  05 FILLER PIC X(42).   121	      01  GRAND-LINE.								08DEC26 13:12:43  PAGE	  3
+   120		  05 FILLER PIC X(42).   121	      01  GRAND-LINE.								08DEC26 13:45:19  PAGE	  3
    122		  05 FILLER PIC X(41)
    123               VALUE 'GRAND TOTAL NUMBER OF STUDENTS ENROLLED: '.
    124		  05 GT-COUNT PIC Z,Z99.
@@ -175,7 +175,7 @@
    177		  WRITE ENROLL-OUT-LINE.
    178		  PERFORM EBLANK-RTN 2 TIMES.
    179		  MOVE TITLE-3E TO ENROLL-OUT-LINE.
-   180		  WRITE ENROLL-OUT-LINE.   181		  PERFORM EBLANK-RTN 2 TIMES.						08DEC26 13:12:43  PAGE	  4
+   180		  WRITE ENROLL-OUT-LINE.   181		  PERFORM EBLANK-RTN 2 TIMES.						08DEC26 13:45:19  PAGE	  4
    182            MOVE 'NO' TO EOF-SW.
    183		  MOVE ZERO TO TOT-CNT.
    184            MOVE 'NO' TO SUBJ-EOF.
@@ -234,7 +234,7 @@
    237
    238	     *	  second routine na to!!! (2)
    239	      GRADES-RTN.
-   240		  OPEN INPUT FACULTY-IN   241		       INPUT GRADE-IN							08DEC26 13:12:43  PAGE	  5
+   240		  OPEN INPUT FACULTY-IN   241		       INPUT GRADE-IN							08DEC26 13:45:19  PAGE	  5
    242		       OUTPUT GRADES-OUT.
    243		  MOVE TITLE-1 TO GRD-OUT-LINE.
    244		  WRITE GRD-OUT-LINE.
@@ -293,7 +293,7 @@
    297			  PERFORM GBLANK-RTN.
    298
    299	     *	  m->grades->faculty->grade break->subj&fac check (2.1.2.1)
-   300	     *   301	     *	  GRADE-RTN only checks the grade record, the actual work		08DEC26 13:12:43  PAGE	  6
+   300	     *	  will check if subject and faculty record match!!   301	     *	  GRADE-RTN only checks the grade record, the actual work		08DEC26 13:45:19  PAGE	  6
    302	     *	  is in GRADE-DETAIL-RTN so the READ ends with a period
    303	      GRADE-RTN.
    304			      IF GRDREC-SUBJ = FAC-IN-SUBJ
@@ -302,57 +302,68 @@
    307                        READ GRADE-IN AT END MOVE 'YES' TO GRADE-EOF.
    308
    309	     *	  m->grades->faculty->gb->sj&fc check->grade detail (2.1.2.1.1)
-   310	      GRADE-DETAIL-RTN.
-   311				  MOVE GRDREC-NUM TO GL-NUM.
-   312				  MOVE SPACES TO GL-NAME.
-   313                            MOVE 'NO' TO STUD-EOF.
-   314				  OPEN INPUT STUDENT-IN.
-   315				  READ STUDENT-IN AT END
-   316                            MOVE 'YES' TO STUD-EOF.
-   317                            PERFORM SNAME-RTN UNTIL STUD-EOF = 'YES'.
-   318				  CLOSE STUDENT-IN.
-   319				  ADD GRDREC-MIDGRD GRDREC-FINGRD
-   320				  GIVING AVE-GRADE
-   321				  DIVIDE 2 INTO AVE-GRADE ROUNDED.
-   322				  MOVE AVE-GRADE TO GL-AVE.
-   323				  PERFORM REMARK-RTN.
-   324				  MOVE GDETAIL-LINE TO GRD-OUT-LINE.
-   325				  WRITE GRD-OUT-LINE.
-   326
-   327	     *	  GRADE-DETAIL-RTN subroutine (2.1.2.1.1.1)
-   328	      REMARK-RTN.
-   329				      IF AVE-GRADE NOT > 3.12
-   330                                    MOVE 'PASSED' TO GL-REM
-   331					  ADD 1 TO PASS-CNT
-   332				      ELSE
-   333                                    MOVE 'FAILED' TO GL-REM
-   334					  ADD 1 TO FAIL-CNT.
-   335
-   336	     *	  GRADE-DETAIL-RTN subroutine (2.1.2.1.1.2)
-   337	      SNAME-RTN.
-   338				      IF STUDREC-SUBJ = GRDREC-SUBJ
-   339				      AND STUDREC-FAC = GRDREC-FAC
-   340					  AND STUDREC-NUM = GRDREC-NUM
-   341					  MOVE STUDREC-NAME TO GL-NAME.
-   342				      READ STUDENT-IN AT END
-   343                                MOVE 'YES' TO STUD-EOF.
-   344
-   345
-   346
-   347	     *	  STUDENT-BREAK-RTN subroutine (1.1.2.1)
-   348	      EBLANK-RTN.
-   349		  MOVE SPACES TO ENROLL-OUT-LINE.
-   350		  WRITE ENROLL-OUT-LINE.
-   351
-   352	     *	  GRADE-BREAK-RTN subroutine (2.1.2.2)
-   353	      GBLANK-RTN.
-   354		  MOVE SPACES TO GRD-OUT-LINE.
-   355		  WRITE GRD-OUT-LINE.
-   356
-   357	     *	  third routine (3)
-   358	      FINISH-RTN.
-   359		  DISPLAY OBLITERATE.
-   360            DISPLAY 'REPORTS DONE.'.   361		  STOP RUN.								08DEC26 13:12:43  PAGE	  7Realia COBOL Version 4.000   SN: 01-07732  C:SEGS.COB					08DEC26 13:12:43  PAGE	  8
+   310	     *	  will move the student number to the output line,
+   311	     *	  and will call the SNAME-RTN to find the name of the student
+   312	     *	  will calculate the average grade and call REMARK-RTN to check
+   313	     *	  if the student passed or failed, and will write the output
+   314	     *	  line
+   315	      GRADE-DETAIL-RTN.
+   316				  MOVE GRDREC-NUM TO GL-NUM.
+   317				  MOVE SPACES TO GL-NAME.
+   318                            MOVE 'NO' TO STUD-EOF.
+   319				  OPEN INPUT STUDENT-IN.
+   320				  READ STUDENT-IN AT END
+   321                            MOVE 'YES' TO STUD-EOF.
+   322                            PERFORM SNAME-RTN UNTIL STUD-EOF = 'YES'.
+   323				  CLOSE STUDENT-IN.
+   324				  ADD GRDREC-MIDGRD GRDREC-FINGRD
+   325				  GIVING AVE-GRADE
+   326				  DIVIDE 2 INTO AVE-GRADE ROUNDED.
+   327				  MOVE AVE-GRADE TO GL-AVE.
+   328				  PERFORM REMARK-RTN.
+   329				  MOVE GDETAIL-LINE TO GRD-OUT-LINE.
+   330				  WRITE GRD-OUT-LINE.
+   331
+   332	     *	  GRADE-DETAIL-RTN subroutine (2.1.2.1.1.1)
+   333	     *	  will check if the average grade is either a pass/fail
+   334	     *	  and will add to the pass/fail counter
+   335	      REMARK-RTN.
+   336				      IF AVE-GRADE NOT > 3.12
+   337                                    MOVE 'PASSED' TO GL-REM
+   338					  ADD 1 TO PASS-CNT
+   339				      ELSE
+   340                                    MOVE 'FAILED' TO GL-REM
+   341					  ADD 1 TO FAIL-CNT.
+   342
+   343	     *	  GRADE-DETAIL-RTN subroutine (2.1.2.1.1.2)
+   344	     *	  TS will loop over the student file to find the name of the
+   345	     *	  student with the same subject, faculty, and number
+   346	      SNAME-RTN.
+   347				      IF STUDREC-SUBJ = GRDREC-SUBJ
+   348				      AND STUDREC-FAC = GRDREC-FAC
+   349					  AND STUDREC-NUM = GRDREC-NUM
+   350					  MOVE STUDREC-NAME TO GL-NAME.
+   351				      READ STUDENT-IN AT END
+   352                                MOVE 'YES' TO STUD-EOF.
+   353
+   354	     *	  STUDENT-BREAK-RTN subroutine (1.1.2.1)
+   355	     *	  will ltrly write a blank line to the output file
+   356	      EBLANK-RTN.
+   357			      MOVE SPACES TO ENROLL-OUT-LINE.
+   358			      WRITE ENROLL-OUT-LINE.
+   359
+   360	     *	  GRADE-BREAK-RTN subroutine (2.1.2.2)   361	     *	  will ALSO write a blank line to the output file			08DEC26 13:45:19  PAGE	  7
+   362	      GBLANK-RTN.
+   363			      MOVE SPACES TO GRD-OUT-LINE.
+   364			      WRITE GRD-OUT-LINE.
+   365
+   366	     *	  third routine (3)
+   367	     *	  will display obliterate(blank screen lang hehe)
+   368	     *	  and reports done
+   369	      FINISH-RTN.
+   370		  DISPLAY OBLITERATE.
+   371            DISPLAY 'REPORTS DONE.'.
+   372		  STOP RUN.Realia COBOL Version 4.000   SN: 01-07732  C:SEGS.COB					08DEC26 13:45:19  PAGE	  8
 
 
 
@@ -399,11 +410,11 @@
 
 				    ERROR LEVEL LIMIT: W
 
-			Source lines compiled:	     361
-			Compilation time (mm:ss.hh):  0:02.31
-			Compilation speed (lines/minute):  9376
+			Source lines compiled:	     372
+			Compilation time (mm:ss.hh):  0:02.25
+			Compilation speed (lines/minute):  9920
 
 			Compilation date (yy/mm/dd): 26/12/08
-			     Time of day (hh:mm:ss): 13:12:44
+			     Time of day (hh:mm:ss): 13:45:20
 
-			Source length in LST file:000014544
+			Source length in LST file:000015414
