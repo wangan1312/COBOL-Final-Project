@@ -1,3 +1,6 @@
+12/8/2026 - version 2.0
+- TRISTAR renamed to SEGS
+
 12/8/2026 - version 1.9
 - 25 minimum inputs for each input file
 

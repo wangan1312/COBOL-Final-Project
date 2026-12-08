@@ -1,5 +1,5 @@
-     1	      ID DIVISION.								08DEC26 11:47:10  PAGE	  1
-     2	      PROGRAM-ID. TRISTAR.
+     1	      ID DIVISION.								08DEC26 13:12:43  PAGE	  1
+     2	      PROGRAM-ID. SEGS.
      3	      AUTHOR. VILLANUEVA GRAFILO VIRAY.
      4	      INSTALLATION. SCHOOL.
      5	      DATE-WRITTEN. 12-06-2026.
@@ -57,7 +57,7 @@
     57		  05 GRDREC-FINGRD PIC 9V99.
     58	      FD  ENROLL-OUT
     59		  LABEL RECORD IS STANDARD
-    60		  RECORD CONTAINS 80 CHARACTERS    61		  DATA RECORD IS ENROLL-OUT-LINE.					08DEC26 11:47:10  PAGE	  2
+    60		  RECORD CONTAINS 80 CHARACTERS    61		  DATA RECORD IS ENROLL-OUT-LINE.					08DEC26 13:12:43  PAGE	  2
     62	      01  ENROLL-OUT-LINE PIC X(80).
     63	      FD  GRADES-OUT
     64		  LABEL RECORD IS STANDARD
@@ -116,7 +116,7 @@
    117		  05 FILLER PIC X(35)
    118               VALUE 'TOTAL NUMBER OF STUDENTS ENROLLED: '.
    119		  05 ENROLL-TOTCNT-LINE PIC Z99.
-   120		  05 FILLER PIC X(42).   121	      01  GRAND-LINE.								08DEC26 11:47:10  PAGE	  3
+   120		  05 FILLER PIC X(42).   121	      01  GRAND-LINE.								08DEC26 13:12:43  PAGE	  3
    122		  05 FILLER PIC X(41)
    123               VALUE 'GRAND TOTAL NUMBER OF STUDENTS ENROLLED: '.
    124		  05 GT-COUNT PIC Z,Z99.
@@ -175,7 +175,7 @@
    177		  WRITE ENROLL-OUT-LINE.
    178		  PERFORM EBLANK-RTN 2 TIMES.
    179		  MOVE TITLE-3E TO ENROLL-OUT-LINE.
-   180		  WRITE ENROLL-OUT-LINE.   181		  PERFORM EBLANK-RTN 2 TIMES.						08DEC26 11:47:10  PAGE	  4
+   180		  WRITE ENROLL-OUT-LINE.   181		  PERFORM EBLANK-RTN 2 TIMES.						08DEC26 13:12:43  PAGE	  4
    182            MOVE 'NO' TO EOF-SW.
    183		  MOVE ZERO TO TOT-CNT.
    184            MOVE 'NO' TO SUBJ-EOF.
@@ -234,7 +234,7 @@
    237
    238	     *	  second routine na to!!! (2)
    239	      GRADES-RTN.
-   240		  OPEN INPUT FACULTY-IN   241		       INPUT GRADE-IN							08DEC26 11:47:10  PAGE	  5
+   240		  OPEN INPUT FACULTY-IN   241		       INPUT GRADE-IN							08DEC26 13:12:43  PAGE	  5
    242		       OUTPUT GRADES-OUT.
    243		  MOVE TITLE-1 TO GRD-OUT-LINE.
    244		  WRITE GRD-OUT-LINE.
@@ -293,7 +293,7 @@
    297			  PERFORM GBLANK-RTN.
    298
    299	     *	  m->grades->faculty->grade break->subj&fac check (2.1.2.1)
-   300	     *   301	     *	  GRADE-RTN only checks the grade record, the actual work		08DEC26 11:47:10  PAGE	  6
+   300	     *   301	     *	  GRADE-RTN only checks the grade record, the actual work		08DEC26 13:12:43  PAGE	  6
    302	     *	  is in GRADE-DETAIL-RTN so the READ ends with a period
    303	      GRADE-RTN.
    304			      IF GRDREC-SUBJ = FAC-IN-SUBJ
@@ -352,15 +352,15 @@
    357	     *	  third routine (3)
    358	      FINISH-RTN.
    359		  DISPLAY OBLITERATE.
-   360            DISPLAY 'REPORTS DONE.'.   361		  STOP RUN.								08DEC26 11:47:10  PAGE	  7Realia COBOL Version 4.000   SN: 01-07732  C:TRISTAR.COB				08DEC26 11:47:10  PAGE	  8
+   360            DISPLAY 'REPORTS DONE.'.   361		  STOP RUN.								08DEC26 13:12:43  PAGE	  7Realia COBOL Version 4.000   SN: 01-07732  C:SEGS.COB					08DEC26 13:12:43  PAGE	  8
 
 
 
 				    Segment Table
 			Segment    Number     Length	    Name
 
-			  C00	     05        098C	 TRISTAR$C00
-			  D00	     06        0A85	 TRISTAR$D00
+			  C00	     05        098C	 SEGS$C00
+			  D00	     06        0A85	 SEGS$D00
 
 
 			Realia COBOL Compiler Version Information
@@ -400,10 +400,10 @@
 				    ERROR LEVEL LIMIT: W
 
 			Source lines compiled:	     361
-			Compilation time (mm:ss.hh):  0:01.98
-			Compilation speed (lines/minute): 10939
+			Compilation time (mm:ss.hh):  0:02.31
+			Compilation speed (lines/minute):  9376
 
 			Compilation date (yy/mm/dd): 26/12/08
-			     Time of day (hh:mm:ss): 11:47:12
+			     Time of day (hh:mm:ss): 13:12:44
 
-			Source length in LST file:000014547
+			Source length in LST file:000014544
