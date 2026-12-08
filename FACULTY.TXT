@@ -9,3 +9,21 @@ NATSCI 10012345       KHEI AREVALO
 COMP 2000 34567       AL PAGALILAWAN           
 IT 2001   56789       ELY AUSTRIA              
 MATH 1000 78901       JEFF COSTALES            
+IT 2002   34567       AL PAGALILAWAN           
+IT 2004   56789       ELY AUSTRIA              
+IT 2005   34567       AL PAGALILAWAN           
+IT 3001   10234       BOOGER MAN               
+IT 3002   10234       BOOGER MAN               
+COMP 2001 23456       FRANSTEL GARCIA          
+COMP 2002 67890       RUDOLF ESGUERRA          
+COMP 3000 67890       RUDOLF ESGUERRA          
+MATH 1001 78901       JEFF COSTALES            
+MATH 1002 89012       IAN SAGUINDAN            
+ENGL 1000 21345       JOSE REYES               
+ENGL 1001 21345       JOSE REYES               
+HIST 1001 45678       DONG DAMOLES             
+PE 1000   32456       JAIME DELOS SANTOS       
+NSTP 1000 32456       JANE SILAO               
+ARTS 1000 43567       BENEDICTO CABRERA        
+PSYC 1000 54678       ANDY LIM                 
+ECON 1000 65789       ALDEN RICHARDS           

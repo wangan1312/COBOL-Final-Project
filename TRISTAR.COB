@@ -12,7 +12,6 @@
        OBJECT-COMPUTER. MSI-LOQ.
        SPECIAL-NAMES.
        INPUT-OUTPUT SECTION.
-      *    INPUTS and OUTPUTS
        FILE-CONTROL.
            SELECT SUBJECT-IN ASSIGN TO "SUBJECT.TXT".
            SELECT FACULTY-IN ASSIGN TO "FACULTY.TXT".
@@ -20,10 +19,8 @@
            SELECT GRADE-IN ASSIGN TO "GRADE.TXT".
            SELECT ENROLL-OUT ASSIGN TO "ENROLL.TXT".
            SELECT GRADES-OUT ASSIGN TO "GRADES.TXT".
-       
        DATA DIVISION.
        FILE SECTION.
-      *    FILE DESCRIPTIONS
        FD  SUBJECT-IN
            LABEL RECORD IS STANDARD
            RECORD CONTAINS 40 CHARACTERS
@@ -68,9 +65,7 @@
            RECORD CONTAINS 80 CHARACTERS
            DATA RECORD IS GRD-OUT-LINE.
        01  GRD-OUT-LINE PIC X(80).
-
        WORKING-STORAGE SECTION.
-      *    WORKING STORAGE VARIABLES
        01  EOF-SW PIC X(3) VALUE 'NO'.
        01  SUBJ-EOF PIC X(3) VALUE 'NO'.
        01  FAC-EOF PIC X(3) VALUE 'NO'.
@@ -83,7 +78,6 @@
        01  PASS-CNT PIC 9(2) VALUE ZERO.
        01  FAIL-CNT PIC 9(2) VALUE ZERO.
        01  AVE-GRADE PIC 9V99 VALUE ZERO.
-      *    OUTPUT LINES
        01  TITLE-1.
            05 FILLER PIC X(32).
            05 FILLER PIC X(16) VALUE 'TRI-STAR ACADEMY'.
@@ -164,11 +158,9 @@
               VALUE 'TOTAL NUMBER OF STUDENTS WHO FAILED: '.
            05 FL-COUNT PIC Z9.
            05 FILLER PIC X(41).
-
        SCREEN SECTION.
        01  OBLITERATE.
            05 BLANK SCREEN.
-
        PROCEDURE DIVISION.
        MAIN-RTN.
            PERFORM ENROLL-RTN.
@@ -332,7 +324,7 @@
                            MOVE GDETAIL-LINE TO GRD-OUT-LINE.
                            WRITE GRD-OUT-LINE.
 
-      *    GRADE-DETAIL-RTN subroutine 1 (2.1.2.1.1.1)
+      *    GRADE-DETAIL-RTN subroutine (2.1.2.1.1.1)
        REMARK-RTN.
                                IF AVE-GRADE NOT > 3.12
                                    MOVE 'PASSED' TO GL-REM
@@ -341,7 +333,7 @@
                                    MOVE 'FAILED' TO GL-REM
                                    ADD 1 TO FAIL-CNT.
 
-      *    GRADE-DETAIL-RTN subroutine 2 (2.1.2.1.1.2)
+      *    GRADE-DETAIL-RTN subroutine (2.1.2.1.1.2)
        SNAME-RTN.
                                IF STUDREC-SUBJ = GRDREC-SUBJ 
                                AND STUDREC-FAC = GRDREC-FAC
@@ -363,7 +355,6 @@
            WRITE GRD-OUT-LINE.
 
       *    third routine (3)
-      *    obliterate screen, display reports done, stop run.
        FINISH-RTN.
            DISPLAY OBLITERATE.
            DISPLAY 'REPORTS DONE.'.
