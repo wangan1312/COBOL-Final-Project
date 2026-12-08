@@ -169,25 +169,25 @@
 
       *    first routine (1)
        ENROLL-RTN.
-               OPEN INPUT SUBJECT-IN
-                    OUTPUT ENROLL-OUT.
-               MOVE TITLE-1 TO ENROLL-OUT-LINE.
-               WRITE ENROLL-OUT-LINE.
-               MOVE TITLE-2 TO ENROLL-OUT-LINE.
-               WRITE ENROLL-OUT-LINE.
-               PERFORM EBLANK-RTN 2 TIMES.
-               MOVE TITLE-3E TO ENROLL-OUT-LINE.
-               WRITE ENROLL-OUT-LINE.
-               PERFORM EBLANK-RTN 2 TIMES.
-               MOVE 'NO' TO EOF-SW.
-               MOVE ZERO TO TOT-CNT.
-               MOVE 'NO' TO SUBJ-EOF.
-               READ SUBJECT-IN AT END MOVE 'YES' TO SUBJ-EOF.
-               PERFORM SUBJECT-RTN UNTIL SUBJ-EOF = 'YES'.
-               MOVE TOT-CNT TO GT-COUNT.
-               MOVE GRAND-LINE TO ENROLL-OUT-LINE.
-               WRITE ENROLL-OUT-LINE.
-               CLOSE SUBJECT-IN, ENROLL-OUT.
+           OPEN INPUT SUBJECT-IN
+                OUTPUT ENROLL-OUT.
+           MOVE TITLE-1 TO ENROLL-OUT-LINE.
+           WRITE ENROLL-OUT-LINE.
+           MOVE TITLE-2 TO ENROLL-OUT-LINE.
+           WRITE ENROLL-OUT-LINE.
+           PERFORM EBLANK-RTN 2 TIMES.
+           MOVE TITLE-3E TO ENROLL-OUT-LINE.
+           WRITE ENROLL-OUT-LINE.
+           PERFORM EBLANK-RTN 2 TIMES.
+           MOVE 'NO' TO EOF-SW.
+           MOVE ZERO TO TOT-CNT.
+           MOVE 'NO' TO SUBJ-EOF.
+           READ SUBJECT-IN AT END MOVE 'YES' TO SUBJ-EOF.
+           PERFORM SUBJECT-RTN UNTIL SUBJ-EOF = 'YES'.
+           MOVE TOT-CNT TO GT-COUNT.
+           MOVE GRAND-LINE TO ENROLL-OUT-LINE.
+           WRITE ENROLL-OUT-LINE.
+           CLOSE SUBJECT-IN, ENROLL-OUT.
 
       *    main->enroll->subject (1.1)
        SUBJECT-RTN.
@@ -201,37 +201,39 @@
       *    move subject code, description, and line to output line and
       *    write it to the output file
        EHEADING-RTN.
-           MOVE SUBJ-CODE TO SL-CODE.
-           MOVE SJ-DESC TO DS-DESC.
-           MOVE SUBJ-LINE TO ENROLL-OUT-LINE.
-           WRITE ENROLL-OUT-LINE.
-           MOVE DESC-LINE TO ENROLL-OUT-LINE.
-           WRITE ENROLL-OUT-LINE.
-           MOVE ENROLL-HEADER-LINE TO ENROLL-OUT-LINE.
-           WRITE ENROLL-OUT-LINE.
+                   MOVE SUBJ-CODE TO SL-CODE.
+                   MOVE SJ-DESC TO DS-DESC.
+                   MOVE SUBJ-LINE TO ENROLL-OUT-LINE.
+                   WRITE ENROLL-OUT-LINE.
+                   MOVE DESC-LINE TO ENROLL-OUT-LINE.
+                   WRITE ENROLL-OUT-LINE.
+                   MOVE ENROLL-HEADER-LINE TO ENROLL-OUT-LINE.
+                   WRITE ENROLL-OUT-LINE.
 
-      *    SUBJECT-RTN subroutine 2 (1.1.2)
+      *    m->enroll->subject->student break routine (1.1.2)
        STUDENT-BREAK-RTN.
-           MOVE 'NO' TO EOF-SW.
-           OPEN INPUT STUDENT-IN.
-           READ STUDENT-IN AT END MOVE 'YES' TO EOF-SW.
-           PERFORM STUDENT-RTN UNTIL EOF-SW = 'YES'.
-           CLOSE STUDENT-IN.
-           MOVE SUBJ-CNT TO ENROLL-TOTCNT-LINE.
-           MOVE ENROLL-TOTAL-LINE TO ENROLL-OUT-LINE.
-           WRITE ENROLL-OUT-LINE.
-           PERFORM EBLANK-RTN.
+                   MOVE 'NO' TO EOF-SW.
+                   OPEN INPUT STUDENT-IN.
+                   READ STUDENT-IN AT END MOVE 'YES' TO EOF-SW.
+                   PERFORM STUDENT-RTN UNTIL EOF-SW = 'YES'.
+                   CLOSE STUDENT-IN.
+                   MOVE SUBJ-CNT TO ENROLL-TOTCNT-LINE.
+                   MOVE ENROLL-TOTAL-LINE TO ENROLL-OUT-LINE.
+                   WRITE ENROLL-OUT-LINE.
+                   PERFORM EBLANK-RTN.
 
-      *    STUDENT-BREAK-RTN subroutine (1.1.2.1)
+      *    m->enroll->subject->student break->student match (1.1.2.1)
+      *    compares subject code in student record with subject code in 
+      *    subject record
        STUDENT-RTN.
-           IF STUDREC-SUBJ = SUBJ-CODE
-               MOVE STUDREC-NUM TO EL-NUM
-               MOVE STUDREC-NAME TO EL-NAME
-               MOVE ENROLL-DETAIL-LINE TO ENROLL-OUT-LINE
-               WRITE ENROLL-OUT-LINE
-               ADD 1 TO SUBJ-CNT
-               ADD 1 TO TOT-CNT.
-           READ STUDENT-IN AT END MOVE 'YES' TO EOF-SW.
+                       IF STUDREC-SUBJ = SUBJ-CODE
+                           MOVE STUDREC-NUM TO EL-NUM
+                           MOVE STUDREC-NAME TO EL-NAME
+                           MOVE ENROLL-DETAIL-LINE TO ENROLL-OUT-LINE
+                           WRITE ENROLL-OUT-LINE
+                           ADD 1 TO SUBJ-CNT
+                           ADD 1 TO TOT-CNT.
+                       READ STUDENT-IN AT END MOVE 'YES' TO EOF-SW.
 
       *    second routine na to!!! (2)
        GRADES-RTN.
@@ -251,87 +253,96 @@
            PERFORM FACULTY-RTN UNTIL FAC-EOF = 'YES'.
            CLOSE FACULTY-IN, GRADE-IN, GRADES-OUT.
 
-      *    GRADES-RTN subroutine (2.1)
+      *    m->grades->faculty (2.1)
        FACULTY-RTN.
-           MOVE FAC-IN-SUBJ TO PREV-SUBJ.
-           MOVE FAC-IN-ID TO PREV-FAC.
-           MOVE ZERO TO PASS-CNT.
-           MOVE ZERO TO FAIL-CNT.
-           PERFORM GHEADING-RTN.
-           PERFORM GRADE-BREAK-RTN.
-           READ FACULTY-IN AT END MOVE 'YES' TO FAC-EOF.
+               MOVE FAC-IN-SUBJ TO PREV-SUBJ.
+               MOVE FAC-IN-ID TO PREV-FAC.
+               MOVE ZERO TO PASS-CNT.
+               MOVE ZERO TO FAIL-CNT.
+               PERFORM GHEADING-RTN.
+               PERFORM GRADE-BREAK-RTN.
+               READ FACULTY-IN AT END MOVE 'YES' TO FAC-EOF.
 
-      *    FACULTY-RTN subroutine (2.1.1)
+      *    m->grades->faculty->grade heading (2.1.1)
+      *    move subject code, faculty id, faculty name, and line to 
+      *    output line and write it to the output file (grades)
        GHEADING-RTN.
-           MOVE FAC-IN-SUBJ TO SL-CODE.
-           MOVE FAC-IN-ID TO FL-ID.
-           MOVE FAC-IN-NAME TO FL-NAME.
-           MOVE SUBJ-LINE TO GRD-OUT-LINE.
-           WRITE GRD-OUT-LINE.
-           MOVE FAC-ID-LINE TO GRD-OUT-LINE.
-           WRITE GRD-OUT-LINE.
-           MOVE FACNAME-LINE TO GRD-OUT-LINE.
-           WRITE GRD-OUT-LINE.
-           MOVE GHEADER-LINE TO GRD-OUT-LINE.
-           WRITE GRD-OUT-LINE.
+                   MOVE FAC-IN-SUBJ TO SL-CODE.
+                   MOVE FAC-IN-ID TO FL-ID.
+                   MOVE FAC-IN-NAME TO FL-NAME.
+                   MOVE SUBJ-LINE TO GRD-OUT-LINE.
+                   WRITE GRD-OUT-LINE.
+                   MOVE FAC-ID-LINE TO GRD-OUT-LINE.
+                   WRITE GRD-OUT-LINE.
+                   MOVE FACNAME-LINE TO GRD-OUT-LINE.
+                   WRITE GRD-OUT-LINE.
+                   MOVE GHEADER-LINE TO GRD-OUT-LINE.
+                   WRITE GRD-OUT-LINE.
 
-      *    GRADE-BREAK-RTN subroutine (2.1.2.1)
+      *    m->grades->faculty->grade break routine(2.1.2)
+       GRADE-BREAK-RTN.
+                   CLOSE GRADE-IN.
+                   OPEN INPUT GRADE-IN.
+                   MOVE 'NO' TO GRADE-EOF.
+                   READ GRADE-IN AT END MOVE 'YES' TO GRADE-EOF.
+                   PERFORM GRADE-RTN UNTIL GRADE-EOF = 'YES'.
+                   CLOSE GRADE-IN.
+                   OPEN INPUT GRADE-IN.
+                   MOVE PASS-CNT TO PL-COUNT.
+                   MOVE PASS-LINE TO GRD-OUT-LINE.
+                   WRITE GRD-OUT-LINE.
+                   MOVE FAIL-CNT TO FL-COUNT.
+                   MOVE FAIL-LINE TO GRD-OUT-LINE.
+                   WRITE GRD-OUT-LINE.
+                   PERFORM GBLANK-RTN.
+      
+      *    m->grades->faculty->grade break->subj&fac check (2.1.2.1)
+      *
       *    GRADE-RTN only checks the grade record, the actual work
       *    is in GRADE-DETAIL-RTN so the READ ends with a period
        GRADE-RTN.
-           IF GRDREC-SUBJ = FAC-IN-SUBJ AND GRDREC-FAC = FAC-IN-ID
-               PERFORM GRADE-DETAIL-RTN.
-           READ GRADE-IN AT END MOVE 'YES' TO GRADE-EOF.
+                       IF GRDREC-SUBJ = FAC-IN-SUBJ 
+                       AND GRDREC-FAC = FAC-IN-ID
+                           PERFORM GRADE-DETAIL-RTN.
+                       READ GRADE-IN AT END MOVE 'YES' TO GRADE-EOF.
 
-      *    GRADE-RTN subroutine (2.1.2.1.1)
+      *    m->grades->faculty->gb->sj&fc check->grade detail (2.1.2.1.1)
        GRADE-DETAIL-RTN.
-           MOVE GRDREC-NUM TO GL-NUM.
-           MOVE SPACES TO GL-NAME.
-           MOVE 'NO' TO STUD-EOF.
-           OPEN INPUT STUDENT-IN.
-           READ STUDENT-IN AT END MOVE 'YES' TO STUD-EOF.
-           PERFORM SNAME-RTN UNTIL STUD-EOF = 'YES'.
-           CLOSE STUDENT-IN.
-           ADD GRDREC-MIDGRD GRDREC-FINGRD GIVING AVE-GRADE
-           DIVIDE 2 INTO AVE-GRADE ROUNDED.
-           MOVE AVE-GRADE TO GL-AVE.
-           PERFORM REMARK-RTN.
-           MOVE GDETAIL-LINE TO GRD-OUT-LINE.
-           WRITE GRD-OUT-LINE.
+                           MOVE GRDREC-NUM TO GL-NUM.
+                           MOVE SPACES TO GL-NAME.
+                           MOVE 'NO' TO STUD-EOF.
+                           OPEN INPUT STUDENT-IN.
+                           READ STUDENT-IN AT END 
+                           MOVE 'YES' TO STUD-EOF.
+                           PERFORM SNAME-RTN UNTIL STUD-EOF = 'YES'.
+                           CLOSE STUDENT-IN.
+                           ADD GRDREC-MIDGRD GRDREC-FINGRD 
+                           GIVING AVE-GRADE
+                           DIVIDE 2 INTO AVE-GRADE ROUNDED.
+                           MOVE AVE-GRADE TO GL-AVE.
+                           PERFORM REMARK-RTN.
+                           MOVE GDETAIL-LINE TO GRD-OUT-LINE.
+                           WRITE GRD-OUT-LINE.
 
       *    GRADE-DETAIL-RTN subroutine (2.1.2.1.1.1)
        REMARK-RTN.
-           IF AVE-GRADE NOT > 3.12
-               MOVE 'PASSED' TO GL-REM
-               ADD 1 TO PASS-CNT
-           ELSE
-               MOVE 'FAILED' TO GL-REM
-               ADD 1 TO FAIL-CNT.
+                               IF AVE-GRADE NOT > 3.12
+                                   MOVE 'PASSED' TO GL-REM
+                                   ADD 1 TO PASS-CNT
+                               ELSE
+                                   MOVE 'FAILED' TO GL-REM
+                                   ADD 1 TO FAIL-CNT.
 
       *    GRADE-DETAIL-RTN subroutine (2.1.2.1.1.2)
        SNAME-RTN.
-           IF STUDREC-SUBJ = GRDREC-SUBJ AND STUDREC-FAC = GRDREC-FAC
-               AND STUDREC-NUM = GRDREC-NUM
-               MOVE STUDREC-NAME TO GL-NAME.
-           READ STUDENT-IN AT END MOVE 'YES' TO STUD-EOF.
+                               IF STUDREC-SUBJ = GRDREC-SUBJ 
+                               AND STUDREC-FAC = GRDREC-FAC
+                                   AND STUDREC-NUM = GRDREC-NUM
+                                   MOVE STUDREC-NAME TO GL-NAME.
+                               READ STUDENT-IN AT END 
+                               MOVE 'YES' TO STUD-EOF.
 
-      *    FACULTY-RTN subroutine (2.1.2)
-      *    LIKE merging but NOT really merging.
-       GRADE-BREAK-RTN.
-           CLOSE GRADE-IN.
-           OPEN INPUT GRADE-IN.
-           MOVE 'NO' TO GRADE-EOF.
-           READ GRADE-IN AT END MOVE 'YES' TO GRADE-EOF.
-           PERFORM GRADE-RTN UNTIL GRADE-EOF = 'YES'.
-           CLOSE GRADE-IN.
-           OPEN INPUT GRADE-IN.
-           MOVE PASS-CNT TO PL-COUNT.
-           MOVE PASS-LINE TO GRD-OUT-LINE.
-           WRITE GRD-OUT-LINE.
-           MOVE FAIL-CNT TO FL-COUNT.
-           MOVE FAIL-LINE TO GRD-OUT-LINE.
-           WRITE GRD-OUT-LINE.
-           PERFORM GBLANK-RTN.
+
 
       *    STUDENT-BREAK-RTN subroutine (1.1.2.1)
        EBLANK-RTN.
