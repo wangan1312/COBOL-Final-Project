@@ -1,4 +1,4 @@
-     1	      ID DIVISION.								08DEC26 13:45:19  PAGE	  1
+     1	      ID DIVISION.								08DEC26 14:43:08  PAGE	  1
      2	      PROGRAM-ID. SEGS.
      3	      AUTHOR. VILLANUEVA GRAFILO VIRAY.
      4	      INSTALLATION. SCHOOL.
@@ -12,358 +12,362 @@
     12	      OBJECT-COMPUTER. MSI-LOQ.
     13	      SPECIAL-NAMES.
     14	      INPUT-OUTPUT SECTION.
-    15	      FILE-CONTROL.
-    16            SELECT SUBJECT-IN ASSIGN TO "SUBJECT.TXT".
-    17            SELECT FACULTY-IN ASSIGN TO "FACULTY.TXT".
-    18            SELECT STUDENT-IN ASSIGN TO "STUDENT.TXT".
-    19            SELECT GRADE-IN ASSIGN TO "GRADE.TXT".
-    20            SELECT ENROLL-OUT ASSIGN TO "ENROLL.TXT".
-    21            SELECT GRADES-OUT ASSIGN TO "GRADES.TXT".
-    22	      DATA DIVISION.
-    23	      FILE SECTION.
-    24	      FD  SUBJECT-IN
-    25		  LABEL RECORD IS STANDARD
-    26		  RECORD CONTAINS 40 CHARACTERS
-    27		  DATA RECORD IS SUBJECT-REC.
-    28	      01  SUBJECT-REC.
-    29		  05 SUBJ-CODE PIC X(10).
-    30		  05 SJ-DESC PIC X(30).
-    31	      FD  FACULTY-IN
-    32		  LABEL RECORD IS STANDARD
-    33		  RECORD CONTAINS 47 CHARACTERS
-    34		  DATA RECORD IS FACULTY-REC.
-    35	      01  FACULTY-REC.
-    36		  05 FAC-IN-SUBJ PIC X(10).
-    37		  05 FAC-IN-ID PIC X(12).
-    38		  05 FAC-IN-NAME PIC X(25).
-    39	      FD  STUDENT-IN
-    40		  LABEL RECORD IS STANDARD
-    41		  RECORD CONTAINS 59 CHARACTERS
-    42		  DATA RECORD IS STUDENT-REC.
-    43	      01  STUDENT-REC.
-    44		  05 STUDREC-SUBJ PIC X(10).
-    45		  05 STUDREC-FAC PIC X(12).
-    46		  05 STUDREC-NUM PIC X(12).
-    47		  05 STUDREC-NAME PIC X(25).
-    48	      FD  GRADE-IN
-    49		  LABEL RECORD IS STANDARD
-    50		  RECORD CONTAINS 40 CHARACTERS
-    51		  DATA RECORD IS GRADE-REC.
-    52	      01  GRADE-REC.
-    53		  05 GRDREC-SUBJ PIC X(10).
-    54		  05 GRDREC-FAC PIC X(12).
-    55		  05 GRDREC-NUM PIC X(12).
-    56		  05 GRDREC-MIDGRD PIC 9V99.
-    57		  05 GRDREC-FINGRD PIC 9V99.
-    58	      FD  ENROLL-OUT
-    59		  LABEL RECORD IS STANDARD
-    60		  RECORD CONTAINS 80 CHARACTERS    61		  DATA RECORD IS ENROLL-OUT-LINE.					08DEC26 13:45:19  PAGE	  2
-    62	      01  ENROLL-OUT-LINE PIC X(80).
-    63	      FD  GRADES-OUT
-    64		  LABEL RECORD IS STANDARD
-    65		  RECORD CONTAINS 80 CHARACTERS
-    66		  DATA RECORD IS GRD-OUT-LINE.
-    67	      01  GRD-OUT-LINE PIC X(80).
-    68	      WORKING-STORAGE SECTION.
-    69        01  EOF-SW PIC X(3) VALUE 'NO'.
-    70        01  SUBJ-EOF PIC X(3) VALUE 'NO'.
-    71        01  FAC-EOF PIC X(3) VALUE 'NO'.
-    72        01  STUD-EOF PIC X(3) VALUE 'NO'.
-    73        01  GRADE-EOF PIC X(3) VALUE 'NO'.
-    74	      01  PREV-SUBJ PIC X(10).
-    75	      01  PREV-FAC PIC X(12).
-    76	      01  SUBJ-CNT PIC 9(3) VALUE ZERO.
-    77	      01  TOT-CNT PIC 9(4) VALUE ZERO.
-    78	      01  PASS-CNT PIC 9(2) VALUE ZERO.
-    79	      01  FAIL-CNT PIC 9(2) VALUE ZERO.
-    80	      01  AVE-GRADE PIC 9V99 VALUE ZERO.
-    81	      01  TITLE-1.
-    82		  05 FILLER PIC X(32).
-    83            05 FILLER PIC X(16) VALUE 'TRI-STAR ACADEMY'.
-    84		  05 FILLER PIC X(32).
-    85	      01  TITLE-2.
-    86		  05 FILLER PIC X(27).
-    87            05 FILLER PIC X(25) VALUE 'GREENHILLS, SAN JUAN CITY'.
-    88		  05 FILLER PIC X(28).
-    89	      01  TITLE-3E.
-    90		  05 FILLER PIC X(28).
-    91            05 FILLER PIC X(24) VALUE 'STUDENT ENROLMENT REPORT'.
+    15	     *	  INPUTS and OUTPUTS
+    16	      FILE-CONTROL.
+    17            SELECT SUBJECT-IN ASSIGN TO "SUBJECT.TXT".
+    18            SELECT FACULTY-IN ASSIGN TO "FACULTY.TXT".
+    19            SELECT STUDENT-IN ASSIGN TO "STUDENT.TXT".
+    20            SELECT GRADE-IN ASSIGN TO "GRADE.TXT".
+    21            SELECT ENROLL-OUT ASSIGN TO "ENROLL.TXT".
+    22            SELECT GRADES-OUT ASSIGN TO "GRADES.TXT".
+    23	      DATA DIVISION.
+    24	      FILE SECTION.
+    25	     *	  FILE DESCRIPTIONS
+    26	      FD  SUBJECT-IN
+    27		  LABEL RECORD IS STANDARD
+    28		  RECORD CONTAINS 40 CHARACTERS
+    29		  DATA RECORD IS SUBJECT-REC.
+    30	      01  SUBJECT-REC.
+    31		  05 SUBJ-CODE PIC X(10).
+    32		  05 SJ-DESC PIC X(30).
+    33	      FD  FACULTY-IN
+    34		  LABEL RECORD IS STANDARD
+    35		  RECORD CONTAINS 47 CHARACTERS
+    36		  DATA RECORD IS FACULTY-REC.
+    37	      01  FACULTY-REC.
+    38		  05 FAC-IN-SUBJ PIC X(10).
+    39		  05 FAC-IN-ID PIC X(12).
+    40		  05 FAC-IN-NAME PIC X(25).
+    41	      FD  STUDENT-IN
+    42		  LABEL RECORD IS STANDARD
+    43		  RECORD CONTAINS 59 CHARACTERS
+    44		  DATA RECORD IS STUDENT-REC.
+    45	      01  STUDENT-REC.
+    46		  05 STUDREC-SUBJ PIC X(10).
+    47		  05 STUDREC-FAC PIC X(12).
+    48		  05 STUDREC-NUM PIC X(12).
+    49		  05 STUDREC-NAME PIC X(25).
+    50	      FD  GRADE-IN
+    51		  LABEL RECORD IS STANDARD
+    52		  RECORD CONTAINS 40 CHARACTERS
+    53		  DATA RECORD IS GRADE-REC.
+    54	      01  GRADE-REC.
+    55		  05 GRDREC-SUBJ PIC X(10).
+    56		  05 GRDREC-FAC PIC X(12).
+    57		  05 GRDREC-NUM PIC X(12).
+    58		  05 GRDREC-MIDGRD PIC 9V99.
+    59		  05 GRDREC-FINGRD PIC 9V99.
+    60	      FD  ENROLL-OUT    61		  LABEL RECORD IS STANDARD						08DEC26 14:43:08  PAGE	  2
+    62		  RECORD CONTAINS 80 CHARACTERS
+    63		  DATA RECORD IS ENROLL-OUT-LINE.
+    64	      01  ENROLL-OUT-LINE PIC X(80).
+    65	      FD  GRADES-OUT
+    66		  LABEL RECORD IS STANDARD
+    67		  RECORD CONTAINS 80 CHARACTERS
+    68		  DATA RECORD IS GRD-OUT-LINE.
+    69	      01  GRD-OUT-LINE PIC X(80).
+    70	      WORKING-STORAGE SECTION.
+    71	     *	  WORKING STORAGE VARIABLES
+    72        01  EOF-SW PIC X(3) VALUE 'NO'.
+    73        01  SUBJ-EOF PIC X(3) VALUE 'NO'.
+    74        01  FAC-EOF PIC X(3) VALUE 'NO'.
+    75        01  STUD-EOF PIC X(3) VALUE 'NO'.
+    76        01  GRADE-EOF PIC X(3) VALUE 'NO'.
+    77	      01  PREV-SUBJ PIC X(10).
+    78	      01  PREV-FAC PIC X(12).
+    79	      01  SUBJ-CNT PIC 9(3) VALUE ZERO.
+    80	      01  TOT-CNT PIC 9(4) VALUE ZERO.
+    81	      01  PASS-CNT PIC 9(2) VALUE ZERO.
+    82	      01  FAIL-CNT PIC 9(2) VALUE ZERO.
+    83	      01  AVE-GRADE PIC 9V99 VALUE ZERO.
+    84	     *	  OUTPUT LINES
+    85	      01  TITLE-1.
+    86		  05 FILLER PIC X(32).
+    87            05 FILLER PIC X(16) VALUE 'TRI-STAR ACADEMY'.
+    88		  05 FILLER PIC X(32).
+    89	      01  TITLE-2.
+    90		  05 FILLER PIC X(27).
+    91            05 FILLER PIC X(25) VALUE 'GREENHILLS, SAN JUAN CITY'.
     92		  05 FILLER PIC X(28).
-    93	      01  TITLE-3G.
-    94		  05 FILLER PIC X(30).
-    95            05 FILLER PIC X(20) VALUE 'STUDENT GRADE REPORT'.
-    96		  05 FILLER PIC X(30).
-    97	      01  SUBJ-LINE.
-    98            05 FILLER PIC X(15) VALUE 'SUBJECT CODE : '.
-    99		  05 SL-CODE PIC X(10).
-   100		  05 FILLER PIC X(55).
-   101	      01  DESC-LINE.
-   102            05 FILLER PIC X(22) VALUE 'SUBJECT DESCRIPTION : '.
-   103		  05 DS-DESC PIC X(30).
-   104		  05 FILLER PIC X(28).
-   105	      01  ENROLL-HEADER-LINE.
-   106		  05 FILLER PIC X(5).
-   107            05 FILLER PIC X(19) VALUE 'STUDENT NUMBER'.
-   108            05 FILLER PIC X(25) VALUE 'STUDENT NAME'.
-   109		  05 FILLER PIC X(31).
-   110	      01  ENROLL-DETAIL-LINE.
-   111		  05 FILLER PIC X(5).
-   112		  05 EL-NUM PIC X(12).
-   113		  05 FILLER PIC X(7).
-   114		  05 EL-NAME PIC X(25).
-   115		  05 FILLER PIC X(31).
-   116	      01  ENROLL-TOTAL-LINE.
-   117		  05 FILLER PIC X(35)
-   118               VALUE 'TOTAL NUMBER OF STUDENTS ENROLLED: '.
-   119		  05 ENROLL-TOTCNT-LINE PIC Z99.
-   120		  05 FILLER PIC X(42).   121	      01  GRAND-LINE.								08DEC26 13:45:19  PAGE	  3
-   122		  05 FILLER PIC X(41)
-   123               VALUE 'GRAND TOTAL NUMBER OF STUDENTS ENROLLED: '.
-   124		  05 GT-COUNT PIC Z,Z99.
-   125		  05 FILLER PIC X(34).
-   126	      01  FAC-ID-LINE.
-   127            05 FILLER PIC X(13) VALUE 'FACULTY ID : '.
-   128		  05 FL-ID PIC X(12).
-   129		  05 FILLER PIC X(55).
-   130	      01  FACNAME-LINE.
-   131            05 FILLER PIC X(15) VALUE 'FACULTY NAME : '.
-   132		  05 FL-NAME PIC X(25).
-   133		  05 FILLER PIC X(40).
-   134	      01  GHEADER-LINE.
-   135		  05 FILLER PIC X(5).
-   136            05 FILLER PIC X(19) VALUE 'STUDENT NUMBER'.
-   137            05 FILLER PIC X(28) VALUE 'STUDENT NAME'.
-   138            05 FILLER PIC X(15) VALUE 'FINAL GRADE'.
-   139            05 FILLER PIC X(7) VALUE 'REMARKS'.
-   140		  05 FILLER PIC X(6).
-   141	      01  GDETAIL-LINE.
-   142		  05 FILLER PIC X(5).
-   143		  05 GL-NUM PIC X(12).
-   144		  05 FILLER PIC X(7).
-   145		  05 GL-NAME PIC X(25).
-   146		  05 FILLER PIC X(3).
-   147		  05 GL-AVE PIC 9.99.
-   148		  05 FILLER PIC X(11).
-   149		  05 GL-REM PIC X(6).
-   150		  05 FILLER PIC X(7).
-   151	      01  PASS-LINE.
-   152		  05 FILLER PIC X(37)
-   153               VALUE 'TOTAL NUMBER OF STUDENTS WHO PASSED: '.
-   154		  05 PL-COUNT PIC Z9.
-   155		  05 FILLER PIC X(41).
-   156	      01  FAIL-LINE.
-   157		  05 FILLER PIC X(37)
-   158               VALUE 'TOTAL NUMBER OF STUDENTS WHO FAILED: '.
-   159		  05 FL-COUNT PIC Z9.
-   160		  05 FILLER PIC X(41).
-   161	      SCREEN SECTION.
-   162	      01  OBLITERATE.
-   163		  05 BLANK SCREEN.
-   164	      PROCEDURE DIVISION.
-   165	      MAIN-RTN.
-   166		  PERFORM ENROLL-RTN.
-   167		  PERFORM GRADES-RTN.
-   168		  PERFORM FINISH-RTN.
-   169
-   170	     *	  first routine (1)
-   171	      ENROLL-RTN.
-   172		  OPEN INPUT SUBJECT-IN
-   173		       OUTPUT ENROLL-OUT.
-   174		  MOVE TITLE-1 TO ENROLL-OUT-LINE.
-   175		  WRITE ENROLL-OUT-LINE.
-   176		  MOVE TITLE-2 TO ENROLL-OUT-LINE.
-   177		  WRITE ENROLL-OUT-LINE.
-   178		  PERFORM EBLANK-RTN 2 TIMES.
-   179		  MOVE TITLE-3E TO ENROLL-OUT-LINE.
-   180		  WRITE ENROLL-OUT-LINE.   181		  PERFORM EBLANK-RTN 2 TIMES.						08DEC26 13:45:19  PAGE	  4
-   182            MOVE 'NO' TO EOF-SW.
-   183		  MOVE ZERO TO TOT-CNT.
-   184            MOVE 'NO' TO SUBJ-EOF.
-   185            READ SUBJECT-IN AT END MOVE 'YES' TO SUBJ-EOF.
-   186            PERFORM SUBJECT-RTN UNTIL SUBJ-EOF = 'YES'.
-   187		  MOVE TOT-CNT TO GT-COUNT.
-   188		  MOVE GRAND-LINE TO ENROLL-OUT-LINE.
-   189		  WRITE ENROLL-OUT-LINE.
-   190		  CLOSE SUBJECT-IN, ENROLL-OUT.
-   191
-   192	     *	  main->enroll->subject (1.1)
-   193	      SUBJECT-RTN.
-   194		      MOVE SUBJ-CODE TO PREV-SUBJ.
-   195		      MOVE ZERO TO SUBJ-CNT.
-   196		      PERFORM EHEADING-RTN.
-   197		      PERFORM STUDENT-BREAK-RTN.
-   198                READ SUBJECT-IN AT END MOVE 'YES' TO SUBJ-EOF.
-   199
-   200	     *	  m->enroll->subject->enroll heading (1.1.1)
-   201	     *	  move subject code, description, and line to output line and
-   202	     *	  write it to the output file
-   203	      EHEADING-RTN.
-   204			  MOVE SUBJ-CODE TO SL-CODE.
-   205			  MOVE SJ-DESC TO DS-DESC.
-   206			  MOVE SUBJ-LINE TO ENROLL-OUT-LINE.
-   207			  WRITE ENROLL-OUT-LINE.
-   208			  MOVE DESC-LINE TO ENROLL-OUT-LINE.
-   209			  WRITE ENROLL-OUT-LINE.
-   210			  MOVE ENROLL-HEADER-LINE TO ENROLL-OUT-LINE.
+    93	      01  TITLE-3E.
+    94		  05 FILLER PIC X(28).
+    95            05 FILLER PIC X(24) VALUE 'STUDENT ENROLMENT REPORT'.
+    96		  05 FILLER PIC X(28).
+    97	      01  TITLE-3G.
+    98		  05 FILLER PIC X(30).
+    99            05 FILLER PIC X(20) VALUE 'STUDENT GRADE REPORT'.
+   100		  05 FILLER PIC X(30).
+   101	      01  SUBJ-LINE.
+   102            05 FILLER PIC X(15) VALUE 'SUBJECT CODE : '.
+   103		  05 SL-CODE PIC X(10).
+   104		  05 FILLER PIC X(55).
+   105	      01  DESC-LINE.
+   106            05 FILLER PIC X(22) VALUE 'SUBJECT DESCRIPTION : '.
+   107		  05 DS-DESC PIC X(30).
+   108		  05 FILLER PIC X(28).
+   109	      01  ENROLL-HEADER-LINE.
+   110		  05 FILLER PIC X(5).
+   111            05 FILLER PIC X(19) VALUE 'STUDENT NUMBER'.
+   112            05 FILLER PIC X(25) VALUE 'STUDENT NAME'.
+   113		  05 FILLER PIC X(31).
+   114	      01  ENROLL-DETAIL-LINE.
+   115		  05 FILLER PIC X(5).
+   116		  05 EL-NUM PIC X(12).
+   117		  05 FILLER PIC X(7).
+   118		  05 EL-NAME PIC X(25).
+   119		  05 FILLER PIC X(31).
+   120	      01  ENROLL-TOTAL-LINE.   121		  05 FILLER PIC X(35)							08DEC26 14:43:08  PAGE	  3
+   122               VALUE 'TOTAL NUMBER OF STUDENTS ENROLLED: '.
+   123		  05 ENROLL-TOTCNT-LINE PIC Z99.
+   124		  05 FILLER PIC X(42).
+   125	      01  GRAND-LINE.
+   126		  05 FILLER PIC X(41)
+   127               VALUE 'GRAND TOTAL NUMBER OF STUDENTS ENROLLED: '.
+   128		  05 GT-COUNT PIC Z,Z99.
+   129		  05 FILLER PIC X(34).
+   130	      01  FAC-ID-LINE.
+   131            05 FILLER PIC X(13) VALUE 'FACULTY ID : '.
+   132		  05 FL-ID PIC X(12).
+   133		  05 FILLER PIC X(55).
+   134	      01  FACNAME-LINE.
+   135            05 FILLER PIC X(15) VALUE 'FACULTY NAME : '.
+   136		  05 FL-NAME PIC X(25).
+   137		  05 FILLER PIC X(40).
+   138	      01  GHEADER-LINE.
+   139		  05 FILLER PIC X(5).
+   140            05 FILLER PIC X(19) VALUE 'STUDENT NUMBER'.
+   141            05 FILLER PIC X(28) VALUE 'STUDENT NAME'.
+   142            05 FILLER PIC X(15) VALUE 'FINAL GRADE'.
+   143            05 FILLER PIC X(7) VALUE 'REMARKS'.
+   144		  05 FILLER PIC X(6).
+   145	      01  GDETAIL-LINE.
+   146		  05 FILLER PIC X(5).
+   147		  05 GL-NUM PIC X(12).
+   148		  05 FILLER PIC X(7).
+   149		  05 GL-NAME PIC X(25).
+   150		  05 FILLER PIC X(3).
+   151		  05 GL-AVE PIC 9.99.
+   152		  05 FILLER PIC X(11).
+   153		  05 GL-REM PIC X(6).
+   154		  05 FILLER PIC X(7).
+   155	      01  PASS-LINE.
+   156		  05 FILLER PIC X(37)
+   157               VALUE 'TOTAL NUMBER OF STUDENTS WHO PASSED: '.
+   158		  05 PL-COUNT PIC Z9.
+   159		  05 FILLER PIC X(41).
+   160	      01  FAIL-LINE.
+   161		  05 FILLER PIC X(37)
+   162               VALUE 'TOTAL NUMBER OF STUDENTS WHO FAILED: '.
+   163		  05 FL-COUNT PIC Z9.
+   164		  05 FILLER PIC X(41).
+   165	      SCREEN SECTION.
+   166	      01  OBLITERATE.
+   167		  05 BLANK SCREEN.
+   168	      PROCEDURE DIVISION.
+   169	      MAIN-RTN.
+   170		  PERFORM ENROLL-RTN.
+   171		  PERFORM GRADES-RTN.
+   172		  PERFORM FINISH-RTN.
+   173
+   174	     *	  first routine (1)
+   175	      ENROLL-RTN.
+   176		  OPEN INPUT SUBJECT-IN
+   177		       OUTPUT ENROLL-OUT.
+   178		  MOVE TITLE-1 TO ENROLL-OUT-LINE.
+   179		  WRITE ENROLL-OUT-LINE.
+   180		  MOVE TITLE-2 TO ENROLL-OUT-LINE.   181		  WRITE ENROLL-OUT-LINE.						08DEC26 14:43:08  PAGE	  4
+   182		  PERFORM EBLANK-RTN 2 TIMES.
+   183		  MOVE TITLE-3E TO ENROLL-OUT-LINE.
+   184		  WRITE ENROLL-OUT-LINE.
+   185		  PERFORM EBLANK-RTN 2 TIMES.
+   186            MOVE 'NO' TO EOF-SW.
+   187		  MOVE ZERO TO TOT-CNT.
+   188            MOVE 'NO' TO SUBJ-EOF.
+   189            READ SUBJECT-IN AT END MOVE 'YES' TO SUBJ-EOF.
+   190            PERFORM SUBJECT-RTN UNTIL SUBJ-EOF = 'YES'.
+   191		  MOVE TOT-CNT TO GT-COUNT.
+   192		  MOVE GRAND-LINE TO ENROLL-OUT-LINE.
+   193		  WRITE ENROLL-OUT-LINE.
+   194		  CLOSE SUBJECT-IN, ENROLL-OUT.
+   195
+   196	     *	  main->enroll->subject (1.1)
+   197	      SUBJECT-RTN.
+   198		      MOVE SUBJ-CODE TO PREV-SUBJ.
+   199		      MOVE ZERO TO SUBJ-CNT.
+   200		      PERFORM EHEADING-RTN.
+   201		      PERFORM STUDENT-BREAK-RTN.
+   202                READ SUBJECT-IN AT END MOVE 'YES' TO SUBJ-EOF.
+   203
+   204	     *	  m->enroll->subject->enroll heading (1.1.1)
+   205	     *	  move subject code, description, and line to output line and
+   206	     *	  write it to the output file
+   207	      EHEADING-RTN.
+   208			  MOVE SUBJ-CODE TO SL-CODE.
+   209			  MOVE SJ-DESC TO DS-DESC.
+   210			  MOVE SUBJ-LINE TO ENROLL-OUT-LINE.
    211			  WRITE ENROLL-OUT-LINE.
-   212
-   213	     *	  m->enroll->subject->student break routine (1.1.2)
-   214	      STUDENT-BREAK-RTN.
-   215                    MOVE 'NO' TO EOF-SW.
-   216			  OPEN INPUT STUDENT-IN.
-   217                    READ STUDENT-IN AT END MOVE 'YES' TO EOF-SW.
-   218                    PERFORM STUDENT-RTN UNTIL EOF-SW = 'YES'.
-   219			  CLOSE STUDENT-IN.
-   220			  MOVE SUBJ-CNT TO ENROLL-TOTCNT-LINE.
-   221			  MOVE ENROLL-TOTAL-LINE TO ENROLL-OUT-LINE.
-   222			  WRITE ENROLL-OUT-LINE.
-   223			  PERFORM EBLANK-RTN.
-   224
-   225	     *	  m->enroll->subject->student break->student match (1.1.2.1)
-   226	     *	  compares subject code in student record with subject code in
-   227	     *	  subject record
-   228	      STUDENT-RTN.
-   229			      IF STUDREC-SUBJ = SUBJ-CODE
-   230				  MOVE STUDREC-NUM TO EL-NUM
-   231				  MOVE STUDREC-NAME TO EL-NAME
-   232				  MOVE ENROLL-DETAIL-LINE TO ENROLL-OUT-LINE
-   233				  WRITE ENROLL-OUT-LINE
-   234				  ADD 1 TO SUBJ-CNT
-   235				  ADD 1 TO TOT-CNT.
-   236                        READ STUDENT-IN AT END MOVE 'YES' TO EOF-SW.
-   237
-   238	     *	  second routine na to!!! (2)
-   239	      GRADES-RTN.
-   240		  OPEN INPUT FACULTY-IN   241		       INPUT GRADE-IN							08DEC26 13:45:19  PAGE	  5
-   242		       OUTPUT GRADES-OUT.
-   243		  MOVE TITLE-1 TO GRD-OUT-LINE.
-   244		  WRITE GRD-OUT-LINE.
-   245		  MOVE TITLE-2 TO GRD-OUT-LINE.
-   246		  WRITE GRD-OUT-LINE.
-   247		  PERFORM GBLANK-RTN 2 TIMES.
-   248		  MOVE TITLE-3G TO GRD-OUT-LINE.
-   249		  WRITE GRD-OUT-LINE.
-   250		  PERFORM GBLANK-RTN 2 TIMES.
-   251            MOVE 'NO' TO FAC-EOF.
-   252            READ FACULTY-IN AT END MOVE 'YES' TO FAC-EOF.
-   253            PERFORM FACULTY-RTN UNTIL FAC-EOF = 'YES'.
-   254		  CLOSE FACULTY-IN, GRADE-IN, GRADES-OUT.
-   255
-   256	     *	  m->grades->faculty (2.1)
-   257	      FACULTY-RTN.
-   258		      MOVE FAC-IN-SUBJ TO PREV-SUBJ.
-   259		      MOVE FAC-IN-ID TO PREV-FAC.
-   260		      MOVE ZERO TO PASS-CNT.
-   261		      MOVE ZERO TO FAIL-CNT.
-   262		      PERFORM GHEADING-RTN.
-   263		      PERFORM GRADE-BREAK-RTN.
-   264                READ FACULTY-IN AT END MOVE 'YES' TO FAC-EOF.
-   265
-   266	     *	  m->grades->faculty->grade heading (2.1.1)
-   267	     *	  move subject code, faculty id, faculty name, and line to
-   268	     *	  output line and write it to the output file (grades)
-   269	      GHEADING-RTN.
-   270			  MOVE FAC-IN-SUBJ TO SL-CODE.
-   271			  MOVE FAC-IN-ID TO FL-ID.
-   272			  MOVE FAC-IN-NAME TO FL-NAME.
-   273			  MOVE SUBJ-LINE TO GRD-OUT-LINE.
-   274			  WRITE GRD-OUT-LINE.
-   275			  MOVE FAC-ID-LINE TO GRD-OUT-LINE.
-   276			  WRITE GRD-OUT-LINE.
-   277			  MOVE FACNAME-LINE TO GRD-OUT-LINE.
+   212			  MOVE DESC-LINE TO ENROLL-OUT-LINE.
+   213			  WRITE ENROLL-OUT-LINE.
+   214			  MOVE ENROLL-HEADER-LINE TO ENROLL-OUT-LINE.
+   215			  WRITE ENROLL-OUT-LINE.
+   216
+   217	     *	  m->enroll->subject->student break routine (1.1.2)
+   218	      STUDENT-BREAK-RTN.
+   219                    MOVE 'NO' TO EOF-SW.
+   220			  OPEN INPUT STUDENT-IN.
+   221                    READ STUDENT-IN AT END MOVE 'YES' TO EOF-SW.
+   222                    PERFORM STUDENT-RTN UNTIL EOF-SW = 'YES'.
+   223			  CLOSE STUDENT-IN.
+   224			  MOVE SUBJ-CNT TO ENROLL-TOTCNT-LINE.
+   225			  MOVE ENROLL-TOTAL-LINE TO ENROLL-OUT-LINE.
+   226			  WRITE ENROLL-OUT-LINE.
+   227			  PERFORM EBLANK-RTN.
+   228
+   229	     *	  m->enroll->subject->student break->student match (1.1.2.1)
+   230	     *	  compares subject code in student record with subject code in
+   231	     *	  subject record
+   232	      STUDENT-RTN.
+   233			      IF STUDREC-SUBJ = SUBJ-CODE
+   234				  MOVE STUDREC-NUM TO EL-NUM
+   235				  MOVE STUDREC-NAME TO EL-NAME
+   236				  MOVE ENROLL-DETAIL-LINE TO ENROLL-OUT-LINE
+   237				  WRITE ENROLL-OUT-LINE
+   238				  ADD 1 TO SUBJ-CNT
+   239				  ADD 1 TO TOT-CNT.
+   240                        READ STUDENT-IN AT END MOVE 'YES' TO EOF-SW.   241											08DEC26 14:43:08  PAGE	  5
+   242	     *	  second routine na to!!! (2)
+   243	      GRADES-RTN.
+   244		  OPEN INPUT FACULTY-IN
+   245		       INPUT GRADE-IN
+   246		       OUTPUT GRADES-OUT.
+   247		  MOVE TITLE-1 TO GRD-OUT-LINE.
+   248		  WRITE GRD-OUT-LINE.
+   249		  MOVE TITLE-2 TO GRD-OUT-LINE.
+   250		  WRITE GRD-OUT-LINE.
+   251		  PERFORM GBLANK-RTN 2 TIMES.
+   252		  MOVE TITLE-3G TO GRD-OUT-LINE.
+   253		  WRITE GRD-OUT-LINE.
+   254		  PERFORM GBLANK-RTN 2 TIMES.
+   255            MOVE 'NO' TO FAC-EOF.
+   256            READ FACULTY-IN AT END MOVE 'YES' TO FAC-EOF.
+   257            PERFORM FACULTY-RTN UNTIL FAC-EOF = 'YES'.
+   258		  CLOSE FACULTY-IN, GRADE-IN, GRADES-OUT.
+   259
+   260	     *	  m->grades->faculty (2.1)
+   261	      FACULTY-RTN.
+   262		      MOVE FAC-IN-SUBJ TO PREV-SUBJ.
+   263		      MOVE FAC-IN-ID TO PREV-FAC.
+   264		      MOVE ZERO TO PASS-CNT.
+   265		      MOVE ZERO TO FAIL-CNT.
+   266		      PERFORM GHEADING-RTN.
+   267		      PERFORM GRADE-BREAK-RTN.
+   268                READ FACULTY-IN AT END MOVE 'YES' TO FAC-EOF.
+   269
+   270	     *	  m->grades->faculty->grade heading (2.1.1)
+   271	     *	  move subject code, faculty id, faculty name, and line to
+   272	     *	  output line and write it to the output file (grades)
+   273	      GHEADING-RTN.
+   274			  MOVE FAC-IN-SUBJ TO SL-CODE.
+   275			  MOVE FAC-IN-ID TO FL-ID.
+   276			  MOVE FAC-IN-NAME TO FL-NAME.
+   277			  MOVE SUBJ-LINE TO GRD-OUT-LINE.
    278			  WRITE GRD-OUT-LINE.
-   279			  MOVE GHEADER-LINE TO GRD-OUT-LINE.
+   279			  MOVE FAC-ID-LINE TO GRD-OUT-LINE.
    280			  WRITE GRD-OUT-LINE.
-   281
-   282	     *	  m->grades->faculty->grade break routine(2.1.2)
-   283	      GRADE-BREAK-RTN.
-   284			  CLOSE GRADE-IN.
-   285			  OPEN INPUT GRADE-IN.
-   286                    MOVE 'NO' TO GRADE-EOF.
-   287                    READ GRADE-IN AT END MOVE 'YES' TO GRADE-EOF.
-   288                    PERFORM GRADE-RTN UNTIL GRADE-EOF = 'YES'.
-   289			  CLOSE GRADE-IN.
-   290			  OPEN INPUT GRADE-IN.
-   291			  MOVE PASS-CNT TO PL-COUNT.
-   292			  MOVE PASS-LINE TO GRD-OUT-LINE.
-   293			  WRITE GRD-OUT-LINE.
-   294			  MOVE FAIL-CNT TO FL-COUNT.
-   295			  MOVE FAIL-LINE TO GRD-OUT-LINE.
-   296			  WRITE GRD-OUT-LINE.
-   297			  PERFORM GBLANK-RTN.
-   298
-   299	     *	  m->grades->faculty->grade break->subj&fac check (2.1.2.1)
-   300	     *	  will check if subject and faculty record match!!   301	     *	  GRADE-RTN only checks the grade record, the actual work		08DEC26 13:45:19  PAGE	  6
-   302	     *	  is in GRADE-DETAIL-RTN so the READ ends with a period
-   303	      GRADE-RTN.
-   304			      IF GRDREC-SUBJ = FAC-IN-SUBJ
-   305			      AND GRDREC-FAC = FAC-IN-ID
-   306				  PERFORM GRADE-DETAIL-RTN.
-   307                        READ GRADE-IN AT END MOVE 'YES' TO GRADE-EOF.
-   308
-   309	     *	  m->grades->faculty->gb->sj&fc check->grade detail (2.1.2.1.1)
-   310	     *	  will move the student number to the output line,
-   311	     *	  and will call the SNAME-RTN to find the name of the student
-   312	     *	  will calculate the average grade and call REMARK-RTN to check
-   313	     *	  if the student passed or failed, and will write the output
-   314	     *	  line
-   315	      GRADE-DETAIL-RTN.
-   316				  MOVE GRDREC-NUM TO GL-NUM.
-   317				  MOVE SPACES TO GL-NAME.
-   318                            MOVE 'NO' TO STUD-EOF.
-   319				  OPEN INPUT STUDENT-IN.
-   320				  READ STUDENT-IN AT END
-   321                            MOVE 'YES' TO STUD-EOF.
-   322                            PERFORM SNAME-RTN UNTIL STUD-EOF = 'YES'.
-   323				  CLOSE STUDENT-IN.
-   324				  ADD GRDREC-MIDGRD GRDREC-FINGRD
-   325				  GIVING AVE-GRADE
-   326				  DIVIDE 2 INTO AVE-GRADE ROUNDED.
-   327				  MOVE AVE-GRADE TO GL-AVE.
-   328				  PERFORM REMARK-RTN.
-   329				  MOVE GDETAIL-LINE TO GRD-OUT-LINE.
-   330				  WRITE GRD-OUT-LINE.
-   331
-   332	     *	  GRADE-DETAIL-RTN subroutine (2.1.2.1.1.1)
-   333	     *	  will check if the average grade is either a pass/fail
-   334	     *	  and will add to the pass/fail counter
-   335	      REMARK-RTN.
-   336				      IF AVE-GRADE NOT > 3.12
-   337                                    MOVE 'PASSED' TO GL-REM
-   338					  ADD 1 TO PASS-CNT
-   339				      ELSE
-   340                                    MOVE 'FAILED' TO GL-REM
-   341					  ADD 1 TO FAIL-CNT.
-   342
-   343	     *	  GRADE-DETAIL-RTN subroutine (2.1.2.1.1.2)
-   344	     *	  TS will loop over the student file to find the name of the
-   345	     *	  student with the same subject, faculty, and number
-   346	      SNAME-RTN.
-   347				      IF STUDREC-SUBJ = GRDREC-SUBJ
-   348				      AND STUDREC-FAC = GRDREC-FAC
-   349					  AND STUDREC-NUM = GRDREC-NUM
-   350					  MOVE STUDREC-NAME TO GL-NAME.
-   351				      READ STUDENT-IN AT END
-   352                                MOVE 'YES' TO STUD-EOF.
-   353
-   354	     *	  STUDENT-BREAK-RTN subroutine (1.1.2.1)
-   355	     *	  will ltrly write a blank line to the output file
-   356	      EBLANK-RTN.
-   357			      MOVE SPACES TO ENROLL-OUT-LINE.
-   358			      WRITE ENROLL-OUT-LINE.
-   359
-   360	     *	  GRADE-BREAK-RTN subroutine (2.1.2.2)   361	     *	  will ALSO write a blank line to the output file			08DEC26 13:45:19  PAGE	  7
-   362	      GBLANK-RTN.
-   363			      MOVE SPACES TO GRD-OUT-LINE.
-   364			      WRITE GRD-OUT-LINE.
-   365
-   366	     *	  third routine (3)
-   367	     *	  will display obliterate(blank screen lang hehe)
-   368	     *	  and reports done
-   369	      FINISH-RTN.
-   370		  DISPLAY OBLITERATE.
-   371            DISPLAY 'REPORTS DONE.'.
-   372		  STOP RUN.Realia COBOL Version 4.000   SN: 01-07732  C:SEGS.COB					08DEC26 13:45:19  PAGE	  8
+   281			  MOVE FACNAME-LINE TO GRD-OUT-LINE.
+   282			  WRITE GRD-OUT-LINE.
+   283			  MOVE GHEADER-LINE TO GRD-OUT-LINE.
+   284			  WRITE GRD-OUT-LINE.
+   285
+   286	     *	  m->grades->faculty->grade break routine(2.1.2)
+   287	      GRADE-BREAK-RTN.
+   288			  CLOSE GRADE-IN.
+   289			  OPEN INPUT GRADE-IN.
+   290                    MOVE 'NO' TO GRADE-EOF.
+   291                    READ GRADE-IN AT END MOVE 'YES' TO GRADE-EOF.
+   292                    PERFORM GRADE-RTN UNTIL GRADE-EOF = 'YES'.
+   293			  CLOSE GRADE-IN.
+   294			  OPEN INPUT GRADE-IN.
+   295			  MOVE PASS-CNT TO PL-COUNT.
+   296			  MOVE PASS-LINE TO GRD-OUT-LINE.
+   297			  WRITE GRD-OUT-LINE.
+   298			  MOVE FAIL-CNT TO FL-COUNT.
+   299			  MOVE FAIL-LINE TO GRD-OUT-LINE.
+   300			  WRITE GRD-OUT-LINE.   301			  PERFORM GBLANK-RTN.						08DEC26 14:43:08  PAGE	  6
+   302
+   303	     *	  m->grades->faculty->grade break->subj&fac check (2.1.2.1)
+   304	     *	  will check if subject and faculty record match!!
+   305	     *	  GRADE-RTN only checks the grade record, the actual work
+   306	     *	  is in GRADE-DETAIL-RTN so the READ ends with a period
+   307	      GRADE-RTN.
+   308			      IF GRDREC-SUBJ = FAC-IN-SUBJ
+   309			      AND GRDREC-FAC = FAC-IN-ID
+   310				  PERFORM GRADE-DETAIL-RTN.
+   311                        READ GRADE-IN AT END MOVE 'YES' TO GRADE-EOF.
+   312
+   313	     *	  m->grades->faculty->gb->sj&fc check->grade detail (2.1.2.1.1)
+   314	     *	  will move the student number to the output line,
+   315	     *	  and will call the SNAME-RTN to find the name of the student
+   316	     *	  will calculate the average grade and call REMARK-RTN to check
+   317	     *	  if the student passed or failed, and will write the output
+   318	     *	  line
+   319	      GRADE-DETAIL-RTN.
+   320				  MOVE GRDREC-NUM TO GL-NUM.
+   321				  MOVE SPACES TO GL-NAME.
+   322                            MOVE 'NO' TO STUD-EOF.
+   323				  OPEN INPUT STUDENT-IN.
+   324				  READ STUDENT-IN AT END
+   325                            MOVE 'YES' TO STUD-EOF.
+   326                            PERFORM SNAME-RTN UNTIL STUD-EOF = 'YES'.
+   327				  CLOSE STUDENT-IN.
+   328				  ADD GRDREC-MIDGRD GRDREC-FINGRD
+   329				  GIVING AVE-GRADE
+   330				  DIVIDE 2 INTO AVE-GRADE ROUNDED.
+   331				  MOVE AVE-GRADE TO GL-AVE.
+   332				  PERFORM REMARK-RTN.
+   333				  MOVE GDETAIL-LINE TO GRD-OUT-LINE.
+   334				  WRITE GRD-OUT-LINE.
+   335
+   336	     *	  GRADE-DETAIL-RTN subroutine (2.1.2.1.1.1)
+   337	     *	  will check if the average grade is either a pass/fail
+   338	     *	  and will add to the pass/fail counter
+   339	      REMARK-RTN.
+   340				      IF AVE-GRADE NOT > 3.12
+   341                                    MOVE 'PASSED' TO GL-REM
+   342					  ADD 1 TO PASS-CNT
+   343				      ELSE
+   344                                    MOVE 'FAILED' TO GL-REM
+   345					  ADD 1 TO FAIL-CNT.
+   346
+   347	     *	  GRADE-DETAIL-RTN subroutine (2.1.2.1.1.2)
+   348	     *	  TS will loop over the student file to find the name of the
+   349	     *	  student with the same subject, faculty, and number
+   350	      SNAME-RTN.
+   351				      IF STUDREC-SUBJ = GRDREC-SUBJ
+   352				      AND STUDREC-FAC = GRDREC-FAC
+   353					  AND STUDREC-NUM = GRDREC-NUM
+   354					  MOVE STUDREC-NAME TO GL-NAME.
+   355				      READ STUDENT-IN AT END
+   356                                MOVE 'YES' TO STUD-EOF.
+   357
+   358	     *	  STUDENT-BREAK-RTN subroutine (1.1.2.1)
+   359	     *	  will ltrly write a blank line to the output file
+   360	      EBLANK-RTN.   361			      MOVE SPACES TO ENROLL-OUT-LINE.				08DEC26 14:43:08  PAGE	  7
+   362			      WRITE ENROLL-OUT-LINE.
+   363
+   364	     *	  GRADE-BREAK-RTN subroutine (2.1.2.2)
+   365	     *	  will ALSO write a blank line to the output file
+   366	      GBLANK-RTN.
+   367			      MOVE SPACES TO GRD-OUT-LINE.
+   368			      WRITE GRD-OUT-LINE.
+   369
+   370	     *	  third routine (3)
+   371	     *	  will display obliterate(blank screen lang hehe)
+   372	     *	  and reports done
+   373	      FINISH-RTN.
+   374		  DISPLAY OBLITERATE.
+   375            DISPLAY 'REPORTS DONE.'.
+   376		  STOP RUN.Realia COBOL Version 4.000   SN: 01-07732  C:SEGS.COB					08DEC26 14:43:08  PAGE	  8
 
 
 
@@ -410,11 +414,11 @@
 
 				    ERROR LEVEL LIMIT: W
 
-			Source lines compiled:	     372
-			Compilation time (mm:ss.hh):  0:02.25
-			Compilation speed (lines/minute):  9920
+			Source lines compiled:	     376
+			Compilation time (mm:ss.hh):  0:01.98
+			Compilation speed (lines/minute): 11393
 
 			Compilation date (yy/mm/dd): 26/12/08
-			     Time of day (hh:mm:ss): 13:45:20
+			     Time of day (hh:mm:ss): 14:43:09
 
-			Source length in LST file:000015414
+			Source length in LST file:000015567
