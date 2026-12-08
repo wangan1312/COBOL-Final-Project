@@ -1,5 +1,5 @@
        ID DIVISION.
-       PROGRAM-ID. SEGS.
+       PROGRAM-ID. STUDENT ENROLMENT AND GRADING SYSTEM.
        AUTHOR. VILLANUEVA GRAFILO VIRAY.
        INSTALLATION. SCHOOL.
        DATE-WRITTEN. 12-06-2026.
@@ -297,7 +297,7 @@
                    PERFORM GBLANK-RTN.
       
       *    m->grades->faculty->grade break->subj&fac check (2.1.2.1)
-      *
+      *    will check if subject and faculty record match!!
       *    GRADE-RTN only checks the grade record, the actual work
       *    is in GRADE-DETAIL-RTN so the READ ends with a period
        GRADE-RTN.
@@ -307,6 +307,11 @@
                        READ GRADE-IN AT END MOVE 'YES' TO GRADE-EOF.
 
       *    m->grades->faculty->gb->sj&fc check->grade detail (2.1.2.1.1)
+      *    will move the student number to the output line,
+      *    and will call the SNAME-RTN to find the name of the student
+      *    will calculate the average grade and call REMARK-RTN to check
+      *    if the student passed or failed, and will write the output 
+      *    line
        GRADE-DETAIL-RTN.
                            MOVE GRDREC-NUM TO GL-NUM.
                            MOVE SPACES TO GL-NAME.
@@ -325,6 +330,8 @@
                            WRITE GRD-OUT-LINE.
 
       *    GRADE-DETAIL-RTN subroutine (2.1.2.1.1.1)
+      *    will check if the average grade is either a pass/fail 
+      *    and will add to the pass/fail counter
        REMARK-RTN.
                                IF AVE-GRADE NOT > 3.12
                                    MOVE 'PASSED' TO GL-REM
@@ -334,6 +341,8 @@
                                    ADD 1 TO FAIL-CNT.
 
       *    GRADE-DETAIL-RTN subroutine (2.1.2.1.1.2)
+      *    TS will loop over the student file to find the name of the 
+      *    student with the same subject, faculty, and number
        SNAME-RTN.
                                IF STUDREC-SUBJ = GRDREC-SUBJ 
                                AND STUDREC-FAC = GRDREC-FAC
@@ -342,19 +351,21 @@
                                READ STUDENT-IN AT END 
                                MOVE 'YES' TO STUD-EOF.
 
-
-
       *    STUDENT-BREAK-RTN subroutine (1.1.2.1)
+      *    will ltrly write a blank line to the output file
        EBLANK-RTN.
-           MOVE SPACES TO ENROLL-OUT-LINE.
-           WRITE ENROLL-OUT-LINE.
+                       MOVE SPACES TO ENROLL-OUT-LINE.
+                       WRITE ENROLL-OUT-LINE.
 
       *    GRADE-BREAK-RTN subroutine (2.1.2.2)
+      *    will ALSO write a blank line to the output file
        GBLANK-RTN.
-           MOVE SPACES TO GRD-OUT-LINE.
-           WRITE GRD-OUT-LINE.
+                       MOVE SPACES TO GRD-OUT-LINE.
+                       WRITE GRD-OUT-LINE.
 
       *    third routine (3)
+      *    will display obliterate(blank screen lang hehe) 
+      *    and reports done
        FINISH-RTN.
            DISPLAY OBLITERATE.
            DISPLAY 'REPORTS DONE.'.
