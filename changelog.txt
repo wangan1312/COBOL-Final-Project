@@ -1,4 +1,9 @@
+<<<<<<< HEAD
 12/8/2026 - version 1.6
 - Removed END-READ and replaced it with a new code.
+=======
+12/8/2026 - version 1.5
+- Fixed a bug in the GRADE-RTN where an error occurs when trying to run the program.
+>>>>>>> f6c97d8a5d07384e87dfe5284c34639aa2d00fa2
 - Added comments.
 - Replaced Variable names with more descriptive ones to improve code readability.
