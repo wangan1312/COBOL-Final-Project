@@ -1,3 +1,8 @@
+12/8/2026 - version 1.7
+- added comment for routine 3
+- Line 295-296 edited computation to word format using GIVING clause
+
+
 12/8/2026 - version 1.6
 - Removed END-READ and replaced it with a new code.
 - Added comments.
