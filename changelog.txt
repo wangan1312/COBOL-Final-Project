@@ -1,4 +1,4 @@
-12/8/2026 - version 1.4
-- Fixed a bug in the GRADE-RTN where an error occurs when trying to run the program.
+12/8/2026 - version 1.6
+- Removed END-READ and replaced it with a new code.
 - Added comments.
 - Replaced Variable names with more descriptive ones to improve code readability.
