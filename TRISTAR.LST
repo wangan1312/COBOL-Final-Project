@@ -1,4 +1,4 @@
-     1	      ID DIVISION.								08DEC26 02:59:00  PAGE	  1
+     1	      ID DIVISION.								08DEC26 09:44:31  PAGE	  1
      2	      PROGRAM-ID. TRISTAR.
      3	      AUTHOR. VILLANUEVA GRAFILO VIRAY.
      4	      INSTALLATION. SCHOOL.
@@ -8,8 +8,8 @@
      8	      REMARKS. THIS PROGRAM LISTS STUDENT ENROLMENT AND GRADES.
      9	      ENVIRONMENT DIVISION.
     10	      CONFIGURATION SECTION.
-    11	      SOURCE-COMPUTER. MSI.
-    12	      OBJECT-COMPUTER. MSI.
+    11	      SOURCE-COMPUTER. MSI-LOQ.
+    12	      OBJECT-COMPUTER. MSI-LOQ.
     13	      SPECIAL-NAMES.
     14	      INPUT-OUTPUT SECTION.
     15	      FILE-CONTROL.
@@ -57,7 +57,7 @@
     57		  05 GRDREC-FINGRD PIC 9V99.
     58	      FD  ENROLL-OUT
     59		  LABEL RECORD IS STANDARD
-    60		  RECORD CONTAINS 80 CHARACTERS    61		  DATA RECORD IS ENROLL-OUT-LINE.					08DEC26 02:59:00  PAGE	  2
+    60		  RECORD CONTAINS 80 CHARACTERS    61		  DATA RECORD IS ENROLL-OUT-LINE.					08DEC26 09:44:31  PAGE	  2
     62	      01  ENROLL-OUT-LINE PIC X(80).
     63	      FD  GRADES-OUT
     64		  LABEL RECORD IS STANDARD
@@ -116,7 +116,7 @@
    117		  05 FILLER PIC X(35)
    118               VALUE 'TOTAL NUMBER OF STUDENTS ENROLLED: '.
    119		  05 ENROLL-TOTCNT-LINE PIC Z99.
-   120		  05 FILLER PIC X(42).   121	      01  GRAND-LINE.								08DEC26 02:59:00  PAGE	  3
+   120		  05 FILLER PIC X(42).   121	      01  GRAND-LINE.								08DEC26 09:44:31  PAGE	  3
    122		  05 FILLER PIC X(41)
    123               VALUE 'GRAND TOTAL NUMBER OF STUDENTS ENROLLED: '.
    124		  05 GT-COUNT PIC Z,Z99.
@@ -175,7 +175,7 @@
    177		      WRITE ENROLL-OUT-LINE.
    178		      PERFORM EBLANK-RTN 2 TIMES.
    179		      MOVE TITLE-3E TO ENROLL-OUT-LINE.
-   180		      WRITE ENROLL-OUT-LINE.   181		      PERFORM EBLANK-RTN 2 TIMES.					08DEC26 02:59:00  PAGE	  4
+   180		      WRITE ENROLL-OUT-LINE.   181		      PERFORM EBLANK-RTN 2 TIMES.					08DEC26 09:44:31  PAGE	  4
    182                MOVE 'NO' TO EOF-SW.
    183		      MOVE ZERO TO TOT-CNT.
    184                MOVE 'NO' TO SUBJ-EOF.
@@ -234,7 +234,7 @@
    237	      GRADES-RTN.
    238		  OPEN INPUT FACULTY-IN
    239		       INPUT GRADE-IN
-   240		       OUTPUT GRADES-OUT.   241		  MOVE TITLE-1 TO GRD-OUT-LINE. 					08DEC26 02:59:00  PAGE	  5
+   240		       OUTPUT GRADES-OUT.   241		  MOVE TITLE-1 TO GRD-OUT-LINE. 					08DEC26 09:44:31  PAGE	  5
    242		  WRITE GRD-OUT-LINE.
    243		  MOVE TITLE-2 TO GRD-OUT-LINE.
    244		  WRITE GRD-OUT-LINE.
@@ -272,80 +272,84 @@
    276		  WRITE GRD-OUT-LINE.
    277
    278	     *	  GRADE-BREAK-RTN subroutine (2.1.2.1)
-   279       *    Added "END-READ" as a fix to the code(error 41)
-   280	      GRADE-RTN.
-   281		  IF GRDREC-SUBJ = FAC-IN-SUBJ AND GRDREC-FAC = FAC-IN-ID
-   282		      MOVE GRDREC-NUM TO GL-NUM
-   283		      MOVE SPACES TO GL-NAME
-   284                MOVE 'NO' TO STUD-EOF
-   285		      OPEN INPUT STUDENT-IN
-   286                READ STUDENT-IN AT END MOVE 'YES' TO STUD-EOF
-   287		      END-READ
-   288                PERFORM SNAME-RTN UNTIL STUD-EOF = 'YES'
-   289		      CLOSE STUDENT-IN
-   290		      COMPUTE AVE-GRADE ROUNDED =
-   291			  (GRDREC-MIDGRD + GRDREC-FINGRD) / 2
-   292		      MOVE AVE-GRADE TO GL-AVE
-   293		      PERFORM REMARK-RTN
-   294		      MOVE GDETAIL-LINE TO GRD-OUT-LINE
-   295		      WRITE GRD-OUT-LINE.
-   296            READ GRADE-IN AT END MOVE 'YES' TO GRADE-EOF.
-   297
-   298	     *	  GRADE-BREAK-RTN subroutine (2.1.2.1.2)
-   299	      REMARK-RTN.
-   300		  IF AVE-GRADE NOT > 3.12   301                MOVE 'PASSED' TO GL-REM                                           08DEC26 02:59:00  PAGE    6
-   302		      ADD 1 TO PASS-CNT
-   303		  ELSE
-   304                MOVE 'FAILED' TO GL-REM
-   305		      ADD 1 TO FAIL-CNT.
-   306
-   307	     *	  GRADE-BREAK-RTN subroutine (2.1.2.1.1)
-   308	      SNAME-RTN.
-   309		  IF STUDREC-SUBJ = GRDREC-SUBJ AND STUDREC-FAC = GRDREC-FAC
-   310		      AND STUDREC-NUM = GRDREC-NUM
-   311		      MOVE STUDREC-NAME TO GL-NAME.
-   312            READ STUDENT-IN AT END MOVE 'YES' TO STUD-EOF.
-   313
-   314	     *	  FACULTY-RTN subroutine (2.1.2)
-   315	     *	  LIKE merging but NOT really merging.
-   316	      GRADE-BREAK-RTN.
-   317		  CLOSE GRADE-IN.
-   318		  OPEN INPUT GRADE-IN.
-   319            MOVE 'NO' TO GRADE-EOF.
-   320            READ GRADE-IN AT END MOVE 'YES' TO GRADE-EOF.
-   321            PERFORM GRADE-RTN UNTIL GRADE-EOF = 'YES'.
-   322		  CLOSE GRADE-IN.
-   323		  OPEN INPUT GRADE-IN.
-   324		  MOVE PASS-CNT TO PL-COUNT.
-   325		  MOVE PASS-LINE TO GRD-OUT-LINE.
-   326		  WRITE GRD-OUT-LINE.
-   327		  MOVE FAIL-CNT TO FL-COUNT.
-   328		  MOVE FAIL-LINE TO GRD-OUT-LINE.
-   329		  WRITE GRD-OUT-LINE.
-   330		  PERFORM GBLANK-RTN.
-   331
-   332	     *	  STUDENT-BREAK-RTN subroutine (1.1.2.1)
-   333	      EBLANK-RTN.
-   334		  MOVE SPACES TO ENROLL-OUT-LINE.
-   335		  WRITE ENROLL-OUT-LINE.
-   336
-   337	     *	  GRADE-BREAK-RTN subroutine (2.1.2.2)
-   338	      GBLANK-RTN.
-   339		  MOVE SPACES TO GRD-OUT-LINE.
-   340		  WRITE GRD-OUT-LINE.
-   341
-   342	      FINISH-RTN.
-   343		  DISPLAY OBLITERATE.
-   344            DISPLAY 'REPORTS DONE.'.
-   345		  STOP RUN.Realia COBOL Version 4.000   SN: 01-07732  C:TRISTAR.COB				08DEC26 02:59:00  PAGE	  7
+   279	     *	  GRADE-RTN only checks the grade record, the actual work
+   280	     *	  is in GRADE-DETAIL-RTN so the READ ends with a period
+   281	      GRADE-RTN.
+   282		  IF GRDREC-SUBJ = FAC-IN-SUBJ AND GRDREC-FAC = FAC-IN-ID
+   283		      PERFORM GRADE-DETAIL-RTN.
+   284            READ GRADE-IN AT END MOVE 'YES' TO GRADE-EOF.
+   285
+   286	     *	  GRADE-RTN subroutine (2.1.2.1.1)
+   287	      GRADE-DETAIL-RTN.
+   288		  MOVE GRDREC-NUM TO GL-NUM.
+   289		  MOVE SPACES TO GL-NAME.
+   290            MOVE 'NO' TO STUD-EOF.
+   291		  OPEN INPUT STUDENT-IN.
+   292            READ STUDENT-IN AT END MOVE 'YES' TO STUD-EOF.
+   293            PERFORM SNAME-RTN UNTIL STUD-EOF = 'YES'.
+   294		  CLOSE STUDENT-IN.
+   295		  COMPUTE AVE-GRADE ROUNDED =
+   296		      (GRDREC-MIDGRD + GRDREC-FINGRD) / 2.
+   297		  MOVE AVE-GRADE TO GL-AVE.
+   298		  PERFORM REMARK-RTN.
+   299		  MOVE GDETAIL-LINE TO GRD-OUT-LINE.
+   300		  WRITE GRD-OUT-LINE.   301											08DEC26 09:44:31  PAGE	  6
+   302	     *	  GRADE-DETAIL-RTN subroutine (2.1.2.1.1.1)
+   303	      REMARK-RTN.
+   304		  IF AVE-GRADE NOT > 3.12
+   305                MOVE 'PASSED' TO GL-REM
+   306		      ADD 1 TO PASS-CNT
+   307		  ELSE
+   308                MOVE 'FAILED' TO GL-REM
+   309		      ADD 1 TO FAIL-CNT.
+   310
+   311	     *	  GRADE-DETAIL-RTN subroutine (2.1.2.1.1.2)
+   312	      SNAME-RTN.
+   313		  IF STUDREC-SUBJ = GRDREC-SUBJ AND STUDREC-FAC = GRDREC-FAC
+   314		      AND STUDREC-NUM = GRDREC-NUM
+   315		      MOVE STUDREC-NAME TO GL-NAME.
+   316            READ STUDENT-IN AT END MOVE 'YES' TO STUD-EOF.
+   317
+   318	     *	  FACULTY-RTN subroutine (2.1.2)
+   319	     *	  LIKE merging but NOT really merging.
+   320	      GRADE-BREAK-RTN.
+   321		  CLOSE GRADE-IN.
+   322		  OPEN INPUT GRADE-IN.
+   323            MOVE 'NO' TO GRADE-EOF.
+   324            READ GRADE-IN AT END MOVE 'YES' TO GRADE-EOF.
+   325            PERFORM GRADE-RTN UNTIL GRADE-EOF = 'YES'.
+   326		  CLOSE GRADE-IN.
+   327		  OPEN INPUT GRADE-IN.
+   328		  MOVE PASS-CNT TO PL-COUNT.
+   329		  MOVE PASS-LINE TO GRD-OUT-LINE.
+   330		  WRITE GRD-OUT-LINE.
+   331		  MOVE FAIL-CNT TO FL-COUNT.
+   332		  MOVE FAIL-LINE TO GRD-OUT-LINE.
+   333		  WRITE GRD-OUT-LINE.
+   334		  PERFORM GBLANK-RTN.
+   335
+   336	     *	  STUDENT-BREAK-RTN subroutine (1.1.2.1)
+   337	      EBLANK-RTN.
+   338		  MOVE SPACES TO ENROLL-OUT-LINE.
+   339		  WRITE ENROLL-OUT-LINE.
+   340
+   341	     *	  GRADE-BREAK-RTN subroutine (2.1.2.2)
+   342	      GBLANK-RTN.
+   343		  MOVE SPACES TO GRD-OUT-LINE.
+   344		  WRITE GRD-OUT-LINE.
+   345
+   346	      FINISH-RTN.
+   347		  DISPLAY OBLITERATE.
+   348            DISPLAY 'REPORTS DONE.'.
+   349		  STOP RUN.Realia COBOL Version 4.000   SN: 01-07732  C:TRISTAR.COB				08DEC26 09:44:31  PAGE	  7
 
 
 
 				    Segment Table
 			Segment    Number     Length	    Name
 
-			  C00	     05        098D	 TRISTAR$C00
-			  D00	     06        0A91	 TRISTAR$D00
+			  C00	     05        0998	 TRISTAR$C00
+			  D00	     06        0A93	 TRISTAR$D00
 
 
 			Realia COBOL Compiler Version Information
@@ -384,11 +388,11 @@
 
 				    ERROR LEVEL LIMIT: W
 
-			Source lines compiled:	     345
-			Compilation time (mm:ss.hh):  0:02.53
-			Compilation speed (lines/minute):  8181
+			Source lines compiled:	     349
+			Compilation time (mm:ss.hh):  0:02.63
+			Compilation speed (lines/minute):  7961
 
 			Compilation date (yy/mm/dd): 26/12/08
-			     Time of day (hh:mm:ss): 02:59:01
+			     Time of day (hh:mm:ss): 09:44:32
 
-			Source length in LST file:000013718
+			Source length in LST file:000013849

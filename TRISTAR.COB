@@ -188,7 +188,7 @@
                MOVE GRAND-LINE TO ENROLL-OUT-LINE.
                WRITE ENROLL-OUT-LINE.
                CLOSE SUBJECT-IN, ENROLL-OUT.
-      
+
       *    main->enroll->subject (1.1)
        SUBJECT-RTN.
                MOVE SUBJ-CODE TO PREV-SUBJ.
@@ -196,9 +196,9 @@
                PERFORM EHEADING-RTN.
                PERFORM STUDENT-BREAK-RTN.
                READ SUBJECT-IN AT END MOVE 'YES' TO SUBJ-EOF.
-      
+
       *    m->enroll->subject->enroll heading (1.1.1)
-      *    move subject code, description, and line to output line and 
+      *    move subject code, description, and line to output line and
       *    write it to the output file
        EHEADING-RTN.
            MOVE SUBJ-CODE TO SL-CODE.
@@ -222,7 +222,7 @@
            WRITE ENROLL-OUT-LINE.
            PERFORM EBLANK-RTN.
 
-      *    STUDENT-BREAK-RTN subroutine (1.1.2.1)                 
+      *    STUDENT-BREAK-RTN subroutine (1.1.2.1)
        STUDENT-RTN.
            IF STUDREC-SUBJ = SUBJ-CODE
                MOVE STUDREC-NUM TO EL-NUM
@@ -260,7 +260,7 @@
            PERFORM GHEADING-RTN.
            PERFORM GRADE-BREAK-RTN.
            READ FACULTY-IN AT END MOVE 'YES' TO FAC-EOF.
-       
+
       *    FACULTY-RTN subroutine (2.1.1)
        GHEADING-RTN.
            MOVE FAC-IN-SUBJ TO SL-CODE.
@@ -276,26 +276,30 @@
            WRITE GRD-OUT-LINE.
 
       *    GRADE-BREAK-RTN subroutine (2.1.2.1)
-      *    Added "END-READ" as a fix to the code(error 41)
+      *    GRADE-RTN only checks the grade record, the actual work
+      *    is in GRADE-DETAIL-RTN so the READ ends with a period
        GRADE-RTN.
            IF GRDREC-SUBJ = FAC-IN-SUBJ AND GRDREC-FAC = FAC-IN-ID
-               MOVE GRDREC-NUM TO GL-NUM
-               MOVE SPACES TO GL-NAME
-               MOVE 'NO' TO STUD-EOF
-               OPEN INPUT STUDENT-IN
-               READ STUDENT-IN AT END MOVE 'YES' TO STUD-EOF
-               END-READ
-               PERFORM SNAME-RTN UNTIL STUD-EOF = 'YES'
-               CLOSE STUDENT-IN
-               COMPUTE AVE-GRADE ROUNDED =
-                   (GRDREC-MIDGRD + GRDREC-FINGRD) / 2
-               MOVE AVE-GRADE TO GL-AVE
-               PERFORM REMARK-RTN
-               MOVE GDETAIL-LINE TO GRD-OUT-LINE
-               WRITE GRD-OUT-LINE.
+               PERFORM GRADE-DETAIL-RTN.
            READ GRADE-IN AT END MOVE 'YES' TO GRADE-EOF.
-      
-      *    GRADE-BREAK-RTN subroutine (2.1.2.1.2)
+
+      *    GRADE-RTN subroutine (2.1.2.1.1)
+       GRADE-DETAIL-RTN.
+           MOVE GRDREC-NUM TO GL-NUM.
+           MOVE SPACES TO GL-NAME.
+           MOVE 'NO' TO STUD-EOF.
+           OPEN INPUT STUDENT-IN.
+           READ STUDENT-IN AT END MOVE 'YES' TO STUD-EOF.
+           PERFORM SNAME-RTN UNTIL STUD-EOF = 'YES'.
+           CLOSE STUDENT-IN.
+           COMPUTE AVE-GRADE ROUNDED =
+               (GRDREC-MIDGRD + GRDREC-FINGRD) / 2.
+           MOVE AVE-GRADE TO GL-AVE.
+           PERFORM REMARK-RTN.
+           MOVE GDETAIL-LINE TO GRD-OUT-LINE.
+           WRITE GRD-OUT-LINE.
+
+      *    GRADE-DETAIL-RTN subroutine (2.1.2.1.1.1)
        REMARK-RTN.
            IF AVE-GRADE NOT > 3.12
                MOVE 'PASSED' TO GL-REM
@@ -304,7 +308,7 @@
                MOVE 'FAILED' TO GL-REM
                ADD 1 TO FAIL-CNT.
 
-      *    GRADE-BREAK-RTN subroutine (2.1.2.1.1)
+      *    GRADE-DETAIL-RTN subroutine (2.1.2.1.1.2)
        SNAME-RTN.
            IF STUDREC-SUBJ = GRDREC-SUBJ AND STUDREC-FAC = GRDREC-FAC
                AND STUDREC-NUM = GRDREC-NUM
@@ -333,7 +337,7 @@
        EBLANK-RTN.
            MOVE SPACES TO ENROLL-OUT-LINE.
            WRITE ENROLL-OUT-LINE.
-      
+
       *    GRADE-BREAK-RTN subroutine (2.1.2.2)
        GBLANK-RTN.
            MOVE SPACES TO GRD-OUT-LINE.
